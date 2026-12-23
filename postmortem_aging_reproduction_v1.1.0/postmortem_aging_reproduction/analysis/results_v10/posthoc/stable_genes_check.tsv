@@ -1,0 +1,22 @@
+tissue	benchmark	n_stable	n_other	agree_stable	agree_other	n_matched	matched_stable	matched_other	diff
+Adipose - Subcutaneous	twinsuk_adipose	2707	3679	54.3	53.7	2386	53.2	53.1	0.1
+Adipose - Subcutaneous	metsim_adipose	2971	4194	51.4	52.5	2613	51.1	56.2	-5.1
+Adipose - Subcutaneous	adipose_GSE95674	2992	4216	63.0	56.9	2628	60.7	62.0	-1.4
+Breast - Mammary Tissue	breast_GSE164641	592	4615	83.4	53.7	592	83.4	54.6	28.9
+Breast - Mammary Tissue	breast_GSE205725	594	4581	79.1	47.2	594	79.1	41.7	37.4
+Colon - Sigmoid	colon_GSE193677	620	6206	44.7	45.7	620	44.7	43.5	1.2
+Colon - Sigmoid	colon_GSE161023	574	5489	51.0	45.3	574	51.0	45.0	6.0
+Colon - Transverse	colon_GSE193677	2402	7714	52.4	46.8	2402	52.4	46.7	5.7
+Colon - Transverse	colon_GSE161023	2151	6714	49.0	48.1	2151	49.0	44.7	4.3
+Lung	lung_GSE71181	1398	6579	79.6	64.1	1398	79.6	72.6	7.0
+Muscle - Skeletal	muscle_meta28	4329	3208	90.1	59.9	3580	89.0	65.6	23.4
+Skin - Not Sun Exposed (Suprapubic)	twinsuk_skin	716	4592	79.7	65.5	716	79.7	66.9	12.8
+Skin - Not Sun Exposed (Suprapubic)	skin_EMTAB8995	992	6115	72.9	59.7	992	72.9	56.1	16.8
+Skin - Sun Exposed (Lower leg)	twinsuk_skin	1761	3372	58.0	61.9	1761	58.0	63.4	-5.3
+Skin - Sun Exposed (Lower leg)	skin_EMTAB8995	2173	4483	77.0	59.1	2173	77.0	56.0	21.0
+Small Intestine - Terminal Ileum	ileum_GSE193677	1767	84	82.2	66.7	494	83.0	67.0	16.0
+Whole Blood	peters_blood	2145	4704	58.4	42.3	1801	62.4	31.9	30.4
+Whole Blood	blood_GSE53195	710	1633	55.9	39.0	482	63.9	30.9	33.0
+Whole Blood	blood_GSE58137	2245	4821	56.3	50.5	1891	57.3	50.0	7.3
+Whole Blood	mono_GSE56045	2491	5248	58.1	49.7	2105	57.7	44.4	13.3
+Whole Blood	pbmc_GSE65907	2197	4604	40.7	47.4	1856	40.8	41.8	-1.0

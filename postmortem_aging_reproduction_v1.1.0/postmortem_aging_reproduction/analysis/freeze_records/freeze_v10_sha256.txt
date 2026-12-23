@@ -1,0 +1,23 @@
+# v10 安慰剂阴性对照：运行前冻结（2026-11-17 20:05）
+0dab82b07629c4cc24563e18de591c7d38f1f0fa7eb1854a885f39cd2d8bec3f *rules_v10.md
+7931e5ac09df7f16e56a330e03cac8e847b954d7d7afedc89098d1153469647d *code/v10/v10_placebo.py
+
+# 修订 v10-1（2026-11-17 20:06，自检运行报错后）：代码加 external_data\pydeps 路径以读 .xls（与 v6/v7 相同），分析内容未改
+76b30ec036569bc7f98fece787c8bbad219a61603ae5ca1004ad745af5bb2288 *code/v10/v10_placebo.py
+# 修订 v10-1 定稿（上一行哈希对应的文件路径写错，已改正；以本行为准）
+2ad528a720a437f1c7958936ec174eb1e1ac58160d333f464b9abb7699a89d23 *code/v10/v10_placebo.py
+
+# 事后补充（2026-11-17 20:17，看到 v10 结果之后，不属于冻结计划）：
+855f303fefacdc616da297eb1bf4c55816f4d39a555693e826e9a81df82292c2 *code/v10/v10_posthoc.py
+
+# 事后补充 2（2026-11-17，看到 v10 结果之后）：随机翻转时活人“支持”的基线（不是 50%）
+71c0cafb59a775129bbd777105c598496b486fc636e74157d560eda0bdd6102b *code/v10/v10_posthoc_baseline.py
+
+# 事后补充 3（2026-11-17）：按 |t1| 匹配的支持基线；37%/44% 的随机期望；只加 Hardy 的血液一致性
+831c436fd131d368af8c79750031ec09053f657893ab75502f9d4309dca34a03 *code/v10/v10_posthoc_baseline2.py
+
+# 事后补充 4（2026-11-17）：图 5b 各组织与文献复核明显反转的匹配基线、不重复计数
+ac6b9d893bf52afb43419211f4bb403536edd66be9814ef7dea773e434276e13 *code/v10/v10_posthoc_baseline3.py
+
+# 事后补充 5（2026-11-17）：第一层全部组（含 B/C 作者来源组）的明显反转、不重复计数与随机水平
+dea9eb629160f9e333f6ac4151647124c2529478dc40fb850b1717350c5fd38c *code/v10/v10_posthoc_strong_full.py

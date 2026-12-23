@@ -1,0 +1,11 @@
+gid	key	tier	tissue	cohort	n_donors	n_matched	lost	gained	stored_matched	stored_lost	stored_gained
+L38_0858	37284017	第一层	Brain - Anterior cingulate cortex (BA24)	female_all_age_bins	56	81	2	1	82	1	1
+L38_0859	37284017	第一层	Brain - Caudate (basal ganglia)	female_all_age_bins	76	846	20	6	845	19	6
+L38_0860	37284017	第一层	Brain - Cerebellar Hemisphere	female_all_age_bins	75	1171	9	34	1174	9	34
+L38_0862	37284017	第一层	Brain - Cortex	female_all_age_bins	75	880	0	0	882	0	0
+L38_0866	37284017	第一层	Brain - Caudate (basal ganglia)	male_all_age_bins	224	1958	14	0	1957	14	0
+L38_0867	37284017	第一层	Brain - Cerebellar Hemisphere	male_all_age_bins	202	433	0	0	434	0	0
+L38_0868	37284017	第一层	Brain - Cerebellum	male_all_age_bins	194	988	0	1	987	0	1
+L38_0871	37284017	第一层	Brain - Hippocampus	male_all_age_bins	190	3257	17	11	3254	17	11
+L38_0872	37284017	第一层	Brain - Hypothalamus	male_all_age_bins	193	2900	6	47	2900	5	47
+L38_0875	37284017	第一层	Brain - Spinal cord (cervical c-1)	male_all_age_bins	136	159	0	1	162	0	1

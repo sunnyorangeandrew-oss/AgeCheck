@@ -1,0 +1,131 @@
+tissue	benchmark	gene	support	consistent	t1
+Whole Blood	peters_blood	ADPRM	True	True	0.13486489143626268
+Whole Blood	peters_blood	BTBD11	True	True	1.6566092789350306
+Whole Blood	peters_blood	C11orf1	True	True	1.3867195101655618
+Whole Blood	peters_blood	CD8B	True	True	0.47746419769052145
+Whole Blood	peters_blood	KIF5C	True	True	1.0369175288001116
+Whole Blood	peters_blood	LDHB	True	True	0.04940823268351428
+Whole Blood	peters_blood	NLGN2	True	True	1.7101476365905814
+Whole Blood	peters_blood	PNPLA7	True	True	1.054513050648147
+Whole Blood	peters_blood	PRRT1	True	True	0.47753979618690684
+Whole Blood	peters_blood	RPL22	True	True	2.444459512243698
+Whole Blood	peters_blood	RPL5	True	True	0.3980819325207725
+Whole Blood	peters_blood	RPS23	True	True	2.541847645435593
+Whole Blood	peters_blood	RPSA	True	True	0.24674654121485756
+Whole Blood	peters_blood	TMEM25	True	True	0.2569084238260622
+Whole Blood	peters_blood	TNFRSF25	True	True	0.2073642342831683
+Whole Blood	blood_GSE53195	LDHB	True	True	0.04940823268351428
+Whole Blood	blood_GSE53195	RPL22	True	True	2.444459512243698
+Whole Blood	blood_GSE53195	RPL5	True	True	0.3980819325207725
+Whole Blood	blood_GSE53195	RPS23	True	True	2.541847645435593
+Whole Blood	blood_GSE53195	RPSA	True	True	0.24674654121485756
+Whole Blood	blood_GSE58137	BTBD11	True	True	1.6566092789350306
+Whole Blood	blood_GSE58137	C11orf1	True	True	1.3867195101655618
+Whole Blood	blood_GSE58137	CD8B	True	True	0.47746419769052145
+Whole Blood	blood_GSE58137	HID1	True	True	0.8485594827507236
+Whole Blood	blood_GSE58137	KIF5C	False	True	1.0369175288001116
+Whole Blood	blood_GSE58137	LDHB	True	True	0.04940823268351428
+Whole Blood	blood_GSE58137	NLGN2	True	True	1.7101476365905814
+Whole Blood	blood_GSE58137	PNPLA7	True	True	1.054513050648147
+Whole Blood	blood_GSE58137	PRRT1	True	True	0.47753979618690684
+Whole Blood	blood_GSE58137	RPL22	True	True	2.444459512243698
+Whole Blood	blood_GSE58137	RPL5	True	True	0.3980819325207725
+Whole Blood	blood_GSE58137	RPS23	True	True	2.541847645435593
+Whole Blood	blood_GSE58137	RPSA	False	True	0.24674654121485756
+Whole Blood	blood_GSE58137	TMEM25	False	True	0.2569084238260622
+Whole Blood	blood_GSE58137	TNFRSF25	True	True	0.2073642342831683
+Whole Blood	mono_GSE56045	ADPRM	True	True	0.13486489143626268
+Whole Blood	mono_GSE56045	C11orf1	True	True	1.3867195101655618
+Whole Blood	mono_GSE56045	CD8B	True	True	0.47746419769052145
+Whole Blood	mono_GSE56045	HID1	False	True	0.8485594827507236
+Whole Blood	mono_GSE56045	KIF5C	False	True	1.0369175288001116
+Whole Blood	mono_GSE56045	LDHB	True	True	0.04940823268351428
+Whole Blood	mono_GSE56045	NLGN2	True	True	1.7101476365905814
+Whole Blood	mono_GSE56045	NSUN5P1	True	True	0.21040237579065513
+Whole Blood	mono_GSE56045	PNPLA7	False	True	1.054513050648147
+Whole Blood	mono_GSE56045	PRRT1	True	True	0.47753979618690684
+Whole Blood	mono_GSE56045	RPL22	False	True	2.444459512243698
+Whole Blood	mono_GSE56045	RPL5	True	True	0.3980819325207725
+Whole Blood	mono_GSE56045	RPS23	False	True	2.541847645435593
+Whole Blood	mono_GSE56045	RPSA	True	True	0.24674654121485756
+Whole Blood	mono_GSE56045	TMEM25	False	True	0.2569084238260622
+Muscle - Skeletal	muscle_meta28	ACTR2	True	True	0.12325466903588095
+Muscle - Skeletal	muscle_meta28	AGFG1	True	True	0.7408642178952278
+Muscle - Skeletal	muscle_meta28	AKAP8	True	True	0.5516574920741931
+Muscle - Skeletal	muscle_meta28	CAMSAP1	True	True	0.7474169952065223
+Muscle - Skeletal	muscle_meta28	CCDC47	True	True	0.20545708437125576
+Muscle - Skeletal	muscle_meta28	CELF1	True	True	0.7878749825970482
+Muscle - Skeletal	muscle_meta28	CHD8	True	True	0.4090475449349152
+Muscle - Skeletal	muscle_meta28	CHD9	True	True	1.036103788905862
+Muscle - Skeletal	muscle_meta28	CLCN7	True	True	0.09676927294097595
+Muscle - Skeletal	muscle_meta28	CLOCK	False	True	1.8922107812239604
+Muscle - Skeletal	muscle_meta28	CLTC	True	True	1.4505276328648502
+Muscle - Skeletal	muscle_meta28	DAG1	True	True	0.4273405994213721
+Muscle - Skeletal	muscle_meta28	DHX38	True	True	0.5495913320350782
+Muscle - Skeletal	muscle_meta28	DPF2	True	True	0.002805576444426618
+Muscle - Skeletal	muscle_meta28	DYNC1LI2	True	True	0.1563559331016645
+Muscle - Skeletal	muscle_meta28	ELAVL1	True	True	0.08572431845027036
+Muscle - Skeletal	muscle_meta28	EP300	True	True	0.08178014057296837
+Muscle - Skeletal	muscle_meta28	EZR	False	True	0.03698334782618198
+Muscle - Skeletal	muscle_meta28	GAPVD1	True	True	0.5949765797844532
+Muscle - Skeletal	muscle_meta28	GIGYF2	True	True	0.360648783769899
+Muscle - Skeletal	muscle_meta28	GPAT4	True	True	1.9373833092493074
+Muscle - Skeletal	muscle_meta28	HNRNPUL2	True	True	1.455701748923722
+Muscle - Skeletal	muscle_meta28	HUWE1	True	True	0.7920392993194786
+Muscle - Skeletal	muscle_meta28	INTS7	True	True	0.7980500474549155
+Muscle - Skeletal	muscle_meta28	INTS9	True	True	0.4976615924918509
+Muscle - Skeletal	muscle_meta28	ITGB1	True	True	0.8673216085106645
+Muscle - Skeletal	muscle_meta28	KMT2C	True	True	0.6160496016946733
+Muscle - Skeletal	muscle_meta28	LRRC20	False	True	0.3267663122114295
+Muscle - Skeletal	muscle_meta28	MKLN1	True	True	0.18770884273416116
+Muscle - Skeletal	muscle_meta28	MTA2	True	True	0.5319404811874943
+Muscle - Skeletal	muscle_meta28	NCOR1	True	True	0.7657959259885174
+Muscle - Skeletal	muscle_meta28	NOM1	True	True	0.3473064714934067
+Muscle - Skeletal	muscle_meta28	NRDE2	True	True	0.03464856601050101
+Muscle - Skeletal	muscle_meta28	NSUN2	True	True	0.45845401621219406
+Muscle - Skeletal	muscle_meta28	NUP188	True	True	2.0560651376886883
+Muscle - Skeletal	muscle_meta28	NUP214	True	True	1.3082010405433528
+Muscle - Skeletal	muscle_meta28	PAK2	True	True	1.4773913408479713
+Muscle - Skeletal	muscle_meta28	PAXIP1	True	True	0.20256264782574443
+Muscle - Skeletal	muscle_meta28	PBRM1	True	True	0.5511598462900938
+Muscle - Skeletal	muscle_meta28	PRKAB1	True	True	0.3655457743579812
+Muscle - Skeletal	muscle_meta28	PTPN14	True	True	0.566268218129421
+Muscle - Skeletal	muscle_meta28	PTPRJ	True	True	0.2572690581026422
+Muscle - Skeletal	muscle_meta28	RAB3GAP1	True	True	0.8540175010353122
+Muscle - Skeletal	muscle_meta28	RAB8B	True	True	0.5629546548768867
+Muscle - Skeletal	muscle_meta28	RPRD1B	True	True	0.2299350268702609
+Muscle - Skeletal	muscle_meta28	SAMHD1	True	True	0.8402662265248004
+Muscle - Skeletal	muscle_meta28	SHC1	True	True	0.3969835238803492
+Muscle - Skeletal	muscle_meta28	SMAD4	True	True	0.8177665374438645
+Muscle - Skeletal	muscle_meta28	SMARCB1	True	True	1.036234766113947
+Muscle - Skeletal	muscle_meta28	SMARCE1	True	True	0.14983544038143104
+Muscle - Skeletal	muscle_meta28	SMC3	True	True	1.3162857779344441
+Muscle - Skeletal	muscle_meta28	SP3	True	True	0.14669497907071116
+Muscle - Skeletal	muscle_meta28	SPEN	True	True	0.145973229647892
+Muscle - Skeletal	muscle_meta28	SSH2	True	True	1.8021025006538733
+Muscle - Skeletal	muscle_meta28	STARD3	True	True	0.2812301407287322
+Muscle - Skeletal	muscle_meta28	TGFBR1	True	True	0.28963112980850586
+Muscle - Skeletal	muscle_meta28	THUMPD1	True	True	0.19230030349602253
+Muscle - Skeletal	muscle_meta28	TIMELESS	True	True	0.30301013569934054
+Muscle - Skeletal	muscle_meta28	TM9SF3	True	True	0.046768244576881085
+Muscle - Skeletal	muscle_meta28	TMEM43	True	True	1.4639379969785888
+Muscle - Skeletal	muscle_meta28	TRIP12	True	True	1.4742881777532506
+Muscle - Skeletal	muscle_meta28	TTI1	True	True	1.4917642437205083
+Muscle - Skeletal	muscle_meta28	VPS26A	True	True	1.2354433376360554
+Muscle - Skeletal	muscle_meta28	WDR35	True	True	0.27277678023859436
+Muscle - Skeletal	muscle_meta28	XRN1	True	True	0.36735793407554773
+Muscle - Skeletal	muscle_meta28	YIPF6	False	True	0.31740703309401047
+Muscle - Skeletal	muscle_meta28	ZBTB24	True	True	1.6611914598225734
+Muscle - Skeletal	muscle_meta28	ZC3H4	True	True	0.6310465952609138
+Muscle - Skeletal	muscle_meta28	ZNF384	True	True	0.4945810086729461
+Muscle - Skeletal	muscle_meta28	ZNF746	True	True	0.48314116863097517
+Colon - Transverse	colon_GSE193677	ETS1	True	True	0.7242613609187758
+Colon - Transverse	colon_GSE193677	GRIA4	False	True	0.729754187953219
+Colon - Transverse	colon_GSE193677	KCNH8	True	True	1.763818710454117
+Colon - Transverse	colon_GSE193677	SERPINB9	True	True	0.9269626496153291
+Colon - Transverse	colon_GSE161023	ETS1	False	True	0.7242613609187758
+Colon - Transverse	colon_GSE161023	KCNH8	False	True	1.763818710454117
+Colon - Sigmoid	colon_GSE193677	GLYR1	False	True	2.471758705711644
+Colon - Sigmoid	colon_GSE193677	IL1RAP	False	True	1.8839542756249463
+Colon - Sigmoid	colon_GSE161023	GLYR1	True	True	2.471758705711644
+Colon - Sigmoid	colon_GSE161023	IL1RAP	False	True	1.8839542756249463

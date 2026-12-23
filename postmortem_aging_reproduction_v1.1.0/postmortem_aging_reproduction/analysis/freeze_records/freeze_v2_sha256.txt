@@ -1,0 +1,25 @@
+﻿# 衰老分析 v2 规则与代码冻结（解析 v2 新数据之前）
+frozen_at 2026-10-28 09:59:46 +08:00
+# v1 文件（a02_build.py 等）与 common/ 为只读引用；UniProt 对照表为 2026_03 版
+d0bf84843a1d12eeeb1f100a5d175628f5cbe06f4f7f6c4ecfa9c0a981546390  analysis\rules_v2.md
+96350b42104db159dcd433fc7ff56bbd1fc609922e15c7dd0d609a3abac2abeb  analysis\code\v2\v2_analysis.py
+b775ad0f7be1562aff9a13c77fb5ee4408d7061b9a016b7f4c69c40c18ce36c1  analysis\code\v2\v2_build.py
+a4649d4402be70c9cf8c229390e7a51e806f8382f8950474af532f7fa54a6bb0  analysis\code\v2\v2_cohorts.py
+cc882830d56259e66abd3b025166445a8976964557fb2c2c6679ea45725edbde  analysis\code\v2\v2_header_check.py
+e3f3c57b662e7070a7d66dc5feab558766a16277a932eb097712cb718c31f420  analysis\code\v2\v2_rulecheck.py
+f5da55a91725c75b008a6c6dc3b9efb7b57cec5f41556f6ff90eb5d7ab99d015  analysis\code\v2\v2_selftest.py
+8baccd680262874bf3cf0e060b982c343decfa985f1e52b2ea027f2410955113  analysis\code\a02_build.py
+9421b1aa65e4ff212212b0a0531674f6975e042d02d57cf7bc0638aff7a18f57  analysis\code\aging_cohorts.py
+565ab48680d9a29d05133fba28de030f7c6acc77412cdc0d490826b52a05997d  analysis\code\aging_config.py
+f57cd6147309bb670d8a583ad8f04d473107e8a5216b7096eaa4c1b00bcd8e7c  analysis\code\a00_rulecheck.py
+824c0c9be6b7328bf8707df1ed1dba23ddec941249751c6a2f78261b0a742d70  common\geo.py
+924359e011a22c466775e0da6cdb3981d5fdce031111c4b388bfea11bf7705ab  common\scores.py
+96f1396ed5c262ac72f3a59adb96e654923a21bc42a34a17edf7de070759f5bf  external_data\ref\uniprot_human_reviewed_entry2gene.tsv.gz
+# 附录 P3 补充冻结（2026-10-29 14:57:43 +08:00，解析逐纤维丰度之前）
+69635f055858d9a3b014bae3e7cdc78b7fe0a63a23909be3642e3737e44e10fc  analysis\rules_v2_appendix.md
+f8c2bc74c4997bb203ed2a0db008d95f6bf586fc7fd4a5bf7f3a755fbd0eebf4  analysis\code\v2\v2_p3.py
+7148c6a6f00399dfee9d9d0da2d1415de7ad38d07226146947f5e4c173c7ffe1  external_data\proteomics_raw\murgia\mmc4.xlsx
+af3bb69b465c6e2aa6c74c87a65284659e3d623ce816c2df4b431080f9ff1753  external_data\proteomics_raw\murgia\mmc5.xlsx
+60253c3542eccfc9b7593e97443341db25f9c49b64cb54dd5863ab79711b791c  external_data\proteomics_raw\murgia\mmc7.pdf
+# 修订 v2-1~3（2026-10-29 15:13:19 +08:00，冻结后读取修复，见 读取修复记录_v2_2026-10-29.md）
+f5e53dfb57762e8335270cb336a550d8f7d3a4c6b09943db66b8bbf7b101b8af  analysis\code\v2\v2_build.py

@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgeCheck 操作手册</title>
+<style>
+/* 布局：左侧固定目录 + 右侧正文；打印 / PDF 时目录隐藏、每章另起一页 */
+:root { --paper:#ffffff; --ink:#1b2422; --muted:#5a6662; --rule:#d7dedb; --accent:#0f6a6e; --soft:#eef4f3; --warn:#9b5a14; --warnbg:#fbf2e4; --code:#f1f4f3;
+  --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif; --mono:"Cascadia Mono",Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root { --paper:#121816; --ink:#e2e9e6; --muted:#9aa7a2; --rule:#2d3936; --accent:#5cbfc1; --soft:#17302f; --warn:#e3a35a; --warnbg:#3a2a17; --code:#1f2927; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.8; }
+.shell { max-width:1220px; margin:0 auto; display:grid; grid-template-columns:250px minmax(0,1fr); gap:48px; padding:36px 20px 90px; }
+nav { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow-y:auto; font-size:14.5px; line-height:1.55; }
+nav b { display:block; font-size:12.5px; letter-spacing:.1em; color:var(--muted); margin:14px 0 6px; font-weight:500; }
+nav a { display:block; color:var(--ink); text-decoration:none; padding:2px 0; }
+nav a:hover { color:var(--accent); }
+main { min-width:0; max-width:52em; }
+h1 { font-size:34px; line-height:1.3; margin:8px 0 6px; }
+h2 { font-size:26px; margin:56px 0 12px; padding-top:8px; border-top:1px solid var(--rule); scroll-margin-top:12px; }
+h3 { font-size:20px; margin:30px 0 8px; scroll-margin-top:12px; }
+h4 { font-size:17px; margin:22px 0 6px; }
+p { margin:0 0 12px; }
+.part { font-size:13px; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-top:60px; }
+.muted { color:var(--muted); }
+code, kbd, .path { font-family:var(--mono); font-size:14.5px; background:var(--code); border-radius:4px; padding:1px 5px; word-break:break-all; }
+.ui { font-weight:700; }
+pre { font-family:var(--mono); font-size:14px; background:var(--code); border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.6; }
+ol.steps { padding-left:1.6em; margin:10px 0 16px; }
+ol.steps > li { margin:6px 0; padding-left:4px; }
+.note { background:var(--soft); border-radius:6px; padding:10px 16px; margin:14px 0; }
+.warn { background:var(--warnbg); border-radius:6px; padding:10px 16px; margin:14px 0; }
+.note b:first-child, .warn b:first-child { margin-right:6px; }
+figure { margin:16px 0 24px; }
+figure img { display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:6px; }
+figure.tall img { max-height:900px; object-fit:cover; object-position:top; }
+figcaption { font-size:14px; color:var(--muted); margin-top:6px; }
+.tablewrap { overflow-x:auto; margin:10px 0 18px; }
+table { border-collapse:collapse; width:100%; font-size:15px; line-height:1.6; }
+th, td { text-align:left; vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--rule); }
+th { color:var(--muted); font-weight:500; font-size:13.5px; border-bottom:1.5px solid var(--ink); white-space:nowrap; }
+dl.def dt { font-weight:700; margin-top:10px; }
+dl.def dd { margin:2px 0 8px 1.4em; }
+.check li { list-style:"☐  "; }
+@media (max-width:900px) { .shell { grid-template-columns:minmax(0,1fr); gap:0; } nav { position:static; max-height:none; border-bottom:1px solid var(--rule); margin-bottom:12px; columns:2; } }
+@media print {
+  body { font-size:11pt; } .shell { display:block; padding:0; max-width:none; } nav { display:none; }
+  h2 { break-before:page; border-top:none; } .part { break-before:page; break-after:avoid; } .part + h2 { break-before:avoid; } h3, h4 { break-after:avoid; }
+  figure { break-inside:avoid; } figure img, figure.tall img { width:auto; max-width:100%; max-height:23cm; object-fit:contain; margin:0 auto; }
+  a { color:inherit; text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="目录">
+  <b>入门</b>
+  <a href="#c1">1　AgeCheck 是什么</a>
+  <a href="#c2">2　安装、启动与退出</a>
+  <a href="#c3">3　界面一览</a>
+  <a href="#c4">4　十分钟上手</a>
+  <b>分析过程</b>
+  <a href="#c5">5　死后组织数据分析</a>
+  <a href="#c6">6　活人数据分析</a>
+  <a href="#c7">7　复查已发表名单</a>
+  <b>浏览内置结果</b>
+  <a href="#c8">8　总览、组织、基因、对比</a>
+  <a href="#c9">9　活人基准、文献复查、说明与导出</a>
+  <b>结果与数据</b>
+  <a href="#c10">10　输出文件</a>
+  <a href="#c11">11　准备自己的数据</a>
+  <a href="#c12">12　计算方法</a>
+  <b>附录</b>
+  <a href="#ax-a">A　示例文件</a>
+  <a href="#ax-b">B　命令行用法</a>
+  <a href="#ax-c">C　常见问题</a>
+  <a href="#ax-d">D　名词表</a>
+  <a href="#ax-e">E　引用与许可</a>
+</nav>
+
+<main>
+<p class="muted">AgeCheck 0.1 · 操作手册 · 2026 年 12 月</p>
+<h1>AgeCheck 操作手册</h1>
+<p>这本手册介绍 AgeCheck 的全部功能。第 1 到 4 章是入门，按顺序读一遍，大约半小时就能上手。第 5 到 12 章是参考，用到哪个功能查哪一章即可。</p>
+
+<h3 id="conv">本手册的写法约定</h3>
+<ul>
+  <li><span class="ui">粗体</span>表示界面上能看到的文字，比如按钮 <span class="ui">开始分析</span>。</li>
+  <li>“顶部菜单 › 分析”表示先点顶部菜单栏的 <span class="ui">分析</span>。</li>
+  <li><code>等宽字体</code>表示文件名、列名或要输入的内容。</li>
+  <li>每个分析过程（第 5 到 7 章）都按同样的顺序写：它做什么、举个例子、会输出什么、数据要求、操作步骤、各选项的含义、怎么读结果。</li>
+  <li>文中的例子都用软件自带的<a href="#ax-a">示例文件</a>，你可以一边读一边照着做。</li>
+</ul>
+
+<p class="part">第一部分　入门</p>
+
+<h2 id="c1">1　AgeCheck 是什么</h2>
+<p>研究人体组织怎样随年龄变化，最常用的数据来自去世的捐献者，比如 GTEx 项目。捐献者去世的方式不同：有的在重症监护室靠呼吸机维持了一段时间，有的突然去世。死亡过程本身会改变组织里的基因表达。</p>
+<p>麻烦在于，死亡方式和年龄常常有关联。在 GTEx 里，年轻捐献者多数是在呼吸机支持下去世的，年长捐献者多数是自然原因突然去世。如果分析时不考虑这一点，死亡方式造成的差异就会被当成“衰老”。我们的研究发现，在血液里，这会让衰老信号的方向整个反过来。</p>
+<p>AgeCheck 把检查这个问题要做的分析做成了一个免费的桌面程序，不用写代码。它给你一份统计参考，帮你决定用哪个模型，以及论文里怎么报告。它做三件事：</p>
+<ul>
+  <li>检查你的数据里死亡方式和年龄有没有缠在一起（我们叫它“体检”）；</li>
+  <li>并排给出不考虑和考虑死亡方式的两版结果，让你看到结论对模型有多敏感；</li>
+  <li>这个组织有活人数据时，告诉你哪一版更接近活人，并给出推荐。</li>
+</ul>
+<p>前两件事不需要活人数据。第三件事内置了 10 个 GTEx 组织的活人数据，其他组织可以上传自己的活人数据。</p>
+
+<h3>什么时候用</h3>
+<ul>
+  <li>你用 GTEx 或其他死后组织数据研究基因表达随年龄的变化，拿不准要不要校正死亡方式；</li>
+  <li>你手上有一份衰老基因名单，可能是自己以前算的，也可能是打算从文献里借来做候选基因的，想先看看这些基因在考虑死亡方式后方向稳不稳；</li>
+  <li>你有活人的组织或血液数据，想用它来检验死后数据的不同做法。</li>
+</ul>
+
+<h3>它不做什么</h3>
+<ul>
+  <li>不评判任何一项研究。它只报告同一份数据在不同模型下结果差多少，以及有活人数据时哪一种更接近活人。</li>
+  <li>不替你决定一定要校正。对有些组织（例如肺），校正反而可能把真实的年龄信号一起扣掉，软件会如实报告。</li>
+  <li>不上传任何数据。只有在你同意时，才会从 GTEx 官方下载公开文件（见第 7 章）。</li>
+</ul>
+
+<h2 id="c2">2　安装、启动与退出</h2>
+<h3>系统要求</h3>
+<ul>
+  <li>Windows 10 或 11，64 位；</li>
+  <li>内存 8 GB 以上（分析几百个样本时，16 GB 会更从容）；</li>
+  <li>Microsoft Edge WebView2 组件。Windows 10/11 一般已经自带，用来显示程序窗口。</li>
+</ul>
+<p class="muted">Linux 和 macOS 可以使用源码版，见<a href="#ax-b">附录 B</a>。</p>
+
+<h3>安装</h3>
+<ol class="steps">
+  <li>把 <code>AgeCheck_Windows.zip</code> 解压到任意文件夹，例如 <span class="path">D:\AgeCheck</span>。路径里有中文也没有关系。</li>
+  <li>不需要运行安装程序，也不需要 Python。</li>
+</ol>
+<p>解压后的文件夹里有这些内容：</p>
+<div class="tablewrap"><table>
+  <tr><th>名称</th><th>用途</th></tr>
+  <tr><td><code>AgeCheck.exe</code></td><td>主程序</td></tr>
+  <tr><td><code>体验数据</code></td><td>示例文件，见<a href="#ax-a">附录 A</a></td></tr>
+  <tr><td><code>快速上手指南</code></td><td>一份更短的图文入门</td></tr>
+  <tr><td><code>AgeCheck_workspace</code></td><td>第一次运行后自动生成，所有分析结果和设置都存在这里</td></tr>
+  <tr><td><code>_internal</code></td><td>程序运行需要的文件，请不要改动</td></tr>
+</table></div>
+
+<h3>启动和退出</h3>
+<ul>
+  <li>双击 <code>AgeCheck.exe</code>，几秒后会出现标题为“AgeCheck 衰老信号体检”的程序窗口。</li>
+  <li>关闭这个窗口，程序就退出了。正在运行的分析会中断，下次打开时，这条分析记录会标为“出错”，日志里注明是程序关闭导致的中断。</li>
+  <li>如果电脑缺少 WebView2，程序会弹出提示，并改用浏览器打开同样的界面。这时关掉浏览器并不会退出程序，需要在任务管理器里结束 AgeCheck。</li>
+</ul>
+
+<h3>工作区（结果保存位置）</h3>
+<p>AgeCheck 把所有东西都存在一个文件夹里，叫工作区：每次分析的输入副本、结果、日志，以及你设置的 GTEx 目录。默认是程序旁边的 <code>AgeCheck_workspace</code>。程序出错时，可以查看其中的 <code>agecheck.log</code>。</p>
+<p>想换地方：打开“分析”页，展开底部的 <span class="ui">结果保存位置</span>，点 <span class="ui">选择文件夹…</span>（或直接粘贴路径），点 <span class="ui">保存</span>，然后关闭并重新打开 AgeCheck。勾选“把已有的分析记录复制过去”时，旧记录会复制到新位置，原文件保留。点 <span class="ui">恢复默认位置</span> 可以改回来。</p>
+<ul>
+  <li>如果程序放在不能写入的地方（例如 <code>C:\Program Files</code>，或者没解压、直接在压缩包里双击），结果会暂时存到 <code>%LOCALAPPDATA%\AgeCheck\workspace</code>，页面上会有提示。建议先解压到自己的文件夹，或者在这里指定一个位置。</li>
+  <li>如果指定的文件夹以后找不到了（例如移动硬盘没插），程序会改用默认位置并提示你，不会报错退出。</li>
+  <li>指定的位置记在 <code>%APPDATA%\AgeCheck\workspace_location.txt</code>，只对这台电脑上的当前用户有效。换一台电脑时，把整个程序文件夹拷过去；结果在默认位置的话会一起带走。</li>
+</ul>
+
+<h2 id="c3">3　界面一览</h2>
+<figure><img src="images/zh/b01_overview.jpg" alt="AgeCheck 主界面（总览页）"><figcaption>图 3-1　主界面。顶部是菜单栏，下面是当前页面，这里是“总览”页。</figcaption></figure>
+<p>顶部菜单栏从左到右分三组：</p>
+<div class="tablewrap"><table>
+  <tr><th>分组</th><th>菜单</th><th>用途</th><th>详见</th></tr>
+  <tr><td rowspan="4">浏览</td><td class="ui">总览</td><td>GTEx 54 个组织的检查结果汇总</td><td><a href="#c8-1">8.1</a></td></tr>
+  <tr><td class="ui">组织</td><td>单个组织的详细结果</td><td><a href="#c8-2">8.2</a></td></tr>
+  <tr><td class="ui">基因</td><td>单个基因在各组织中的年龄效应</td><td><a href="#c8-3">8.3</a></td></tr>
+  <tr><td class="ui">对比</td><td>比较两个组织的衰老基因</td><td><a href="#c8-4">8.4</a></td></tr>
+  <tr><td rowspan="2">证据</td><td class="ui">文献复查</td><td>衰老基因名单的复查结果</td><td><a href="#c9-2">9.2</a></td></tr>
+  <tr><td class="ui">活人基准</td><td>内置的 17 份活人数据</td><td><a href="#c9-1">9.1</a></td></tr>
+  <tr><td rowspan="2">工具</td><td class="ui">分析</td><td>分析你自己的数据</td><td><a href="#c5">5</a>–<a href="#c7">7</a></td></tr>
+  <tr><td class="ui">说明与导出</td><td>命令行写法、下载汇总表、引用与许可</td><td><a href="#c9-3">9.3</a></td></tr>
+</table></div>
+<p>菜单栏右侧还有三样东西：</p>
+<ul>
+  <li><span class="ui">搜索框</span>：输入基因名、组织名或文章编号，直接跳到对应页面；</li>
+  <li><span class="ui">语言</span>：界面有 10 种语言，切换后会记住；</li>
+  <li><span class="ui">深色 / 浅色</span>按钮：切换配色。</li>
+</ul>
+<p>几乎每张图右上角都有 <span class="ui">导出图片</span>，可以存成 PNG 或 SVG。表格有 <span class="ui">导出表格</span>，存成 TSV，Excel 能直接打开。</p>
+
+<h2 id="c4">4　十分钟上手</h2>
+<p>这一章用示例文件走一遍最常用的分析：检查一份死后血液数据。用到的文件在 <code>体验数据\01_死后组织_全血</code>。</p>
+<ol class="steps">
+  <li>点顶部菜单 <span class="ui">分析</span>。页面上方有三种模式，默认选中的是 <span class="ui">死后组织数据</span>。</li>
+  <li>在 <span class="ui">表达表</span> 下点 <span class="ui">选择文件</span>，选 <code>counts_全血计数.tsv</code>。</li>
+  <li>在 <span class="ui">样本表</span> 下点 <span class="ui">选择文件</span>，选 <code>samples_样本信息.tsv</code>。页面会显示“识别到 6 列”，并自动选好死亡方式列 <code>hardy</code> 和技术变量 <code>rin</code>、<code>ischemic_time</code>。</li>
+  <li>在 <span class="ui">对应的 GTEx 组织</span> 里选 <span class="ui">全血</span>，让软件调用内置的活人血液数据作比较。</li>
+  <li>点 <span class="ui">开始分析</span>。下方 <span class="ui">分析记录</span> 里会出现一行，状态从“排队中”变成“运行中”，大约 20 秒后变成“完成”。</li>
+  <li>点这一行的 <span class="ui">查看报告</span>。</li>
+</ol>
+<p>报告第一行就是结论：<b>推荐用校正死亡方式的版本（H3）</b>，理由是 4 份可靠的活人血液数据都显示校正后更接近活人。往下翻，报告分三个问题回答：</p>
+<ul>
+  <li><b>问 1</b>：死亡方式和年龄纠缠吗？示例数据里纠缠很明显，年轻人中 79% 死于呼吸机。</li>
+  <li><b>问 2</b>：校正前后差多少？两版结果的相似度只有 0.34，近千个基因方向相反。</li>
+  <li><b>问 3</b>：哪一版更像活人？以最大的活人血液研究为例，一致性从 −0.47（方向相反）变成 +0.43。</li>
+</ul>
+<p>这就是 AgeCheck 最主要的用法。第 5 章会逐项解释表单里的每个选项和报告里的每个数字。</p>
+
+<p class="part">第二部分　分析过程</p>
+
+<h2 id="c5">5　死后组织数据分析</h2>
+<p>这个过程检查一份死后组织数据：死亡方式是否和年龄纠缠，再用六种算法分别计算每个基因的年龄效应。有活人数据时，它还会比较哪种算法更接近活人。没有活人数据也能运行，这时你得到体检和两版结果的对比。</p>
+
+<h4>举个例子</h4>
+<p>你从 GTEx 下载了 320 名捐献者的血液数据，想找出随年龄升高或降低的基因。你不确定要不要把死亡方式放进模型。用这个过程跑一次，就能看到两种做法的差别有多大，以及活人数据支持哪一种。</p>
+
+<h4>会输出什么</h4>
+<ul>
+  <li><b>体检</b>：各死亡方式的人数和年龄中位数，死亡方式与年龄的相关，年轻组和年长组中呼吸机死亡的比例，以及相应警示；</li>
+  <li><b>六种算法的逐基因年龄效应</b>（t 值），以及不校正（H1）和完整校正（H3）两版的 FDR；</li>
+  <li><b>两版的差别</b>：相似度、显著基因数、方向被翻转的基因；</li>
+  <li><b>与活人数据比较</b>（选了对应 GTEx 组织或上传了自备基准时）：每种算法与每份活人数据的一致性、提高量和 95% 区间；</li>
+  <li><b>推荐</b>：用 H3、用 H1，还是两版都报告，并写明理由；</li>
+  <li><b>已发表名单复查</b>（上传了名单时）：被翻转的基因，以及活人数据支持哪一边。</li>
+</ul>
+
+<h4>数据要求</h4>
+<ul>
+  <li><b>表达表</b>：第一列是基因名（如 <code>TP53</code>），之后每列一个样本。可以是原始计数、TPM/FPKM 或已经取过对数的值。</li>
+  <li><b>样本表</b>：每行一个样本，必须有 <code>sample</code> 和 <code>age</code> 两列。<code>sample</code> 的值要和表达表的列名一致。</li>
+  <li>最好有<b>死亡方式</b>列。没有这一列也能运行，但只能做不校正和技术变量校正，无法检查死亡方式的影响。</li>
+  <li>样本数最好在 100 以上。“只用某一类死亡方式”的 H4、H5 分析，每类至少需要 30 人，否则报告会提示结果不可靠。</li>
+</ul>
+<p>文件格式的完整说明和整理方法见<a href="#c11">第 11 章</a>。</p>
+
+<h4>前提与注意</h4>
+<ul>
+  <li>年龄效应按直线估计，也就是“每老 10 岁变化多少”，不处理先升后降这类曲线。</li>
+  <li>年龄不能和某个协变量完全对应（例如批次恰好按年轻组 / 年长组划分），否则年龄效应无法单独估计，软件会停止并提示。</li>
+  <li>死亡方式和年龄相关很强时，校正会连带扣掉一部分真实的年龄信号。这时“衰老基因”变少，不全是假信号被去掉，报告会给出提示。</li>
+</ul>
+
+<h3 id="c5-steps">操作步骤</h3>
+<ol class="steps">
+  <li>点顶部菜单 <span class="ui">分析</span>，选 <span class="ui">死后组织数据</span>。</li>
+  <li>在 <span class="ui">表达表</span> 和 <span class="ui">样本表</span> 下分别点 <span class="ui">选择文件</span>。选好样本表后，页面列出识别到的列名，并自动猜测死亡方式列和技术变量。请核对猜得对不对。</li>
+  <li>在 <span class="ui">表达值类型</span> 中选择数据的类型。</li>
+  <li>可选：设置 H4、H5 用哪些死亡方式类别，选择对应的 GTEx 组织，上传基因名单或自备活人基准，修改重抽次数。</li>
+  <li>点 <span class="ui">开始分析</span>。</li>
+  <li>在 <span class="ui">分析记录</span> 中等状态变为“完成”，点 <span class="ui">查看报告</span>。</li>
+</ol>
+<figure class="tall"><img src="images/zh/a02_run_form.jpg" alt="死后组织数据表单"><figcaption>图 5-1　填好的死后组织数据表单（示例文件）。</figcaption></figure>
+
+<h3 id="c5-opts">选项说明</h3>
+<dl class="def">
+  <dt>表达表（必填）</dt><dd>基因 × 样本的表。TSV、CSV 或 .gz 压缩文件都可以，分隔符自动识别。同名基因有多行时，原始计数会相加，其他类型取平均。</dd>
+  <dt>样本表（必填）</dt><dd>样本信息表。可以点 <span class="ui">下载样本表模板</span> 获得一份示例格式。</dd>
+  <dt>死亡方式列</dt><dd>哪一列记录死亡方式。可以是 0–4 的 Hardy 分级，也可以是文字类别，如“呼吸机 / 快速 / 缓慢”。选 <span class="ui">（没有）</span> 表示不考虑死亡方式。</dd>
+  <dt>技术变量</dt><dd>和样本质量有关的数值列，例如 RNA 完整性（RIN）、离体时间（缺血时间）。勾选的变量会放进完整校正 H3。</dd>
+  <dt>H4 只用这些类别</dt><dd>只用勾选的死亡方式类别的样本，单独再算一次（通常勾“呼吸机”，即 Hardy 0）。</dd>
+  <dt>H5 只用这些类别</dt><dd>同上，通常勾“快速死亡”，即 Hardy 1 和 2。</dd>
+  <dt>分类协变量、数值协变量</dt><dd>其他需要扣除的因素，如测序批次、种族。所有算法都会包含这些变量。</dd>
+  <dt>名称</dt><dd>这次分析的名字，会显示在分析记录和报告标题里。</dd>
+  <dt>表达值类型</dt><dd>
+    <ul>
+      <li><b>原始计数</b>：先换算成每百万读数（CPM），过滤低表达基因，再取 log2；</li>
+      <li><b>TPM / FPKM</b>：取 log2(x+1)；</li>
+      <li><b>已取对数</b>：直接使用。</li>
+    </ul>
+    选错会让结果失真。例如已经是 log 值却选了“原始计数”。</dd>
+  <dt>对应的 GTEx 组织</dt><dd>选了以后，软件用内置的该组织活人数据作参照。只有 10 个组织有内置活人数据（见<a href="#c9-1">9.1</a>）。不选也能运行，只是不做活人比较，也不给推荐。</dd>
+  <dt>重抽次数</dt><dd>计算 95% 区间时，按捐献者有放回重抽的次数。默认 200 次，填 0 表示不重抽：只给点估计，判定显示“未重抽”。次数越多越慢，几百人的数据 200 次约需几分钟。</dd>
+  <dt>已发表名单（可选）</dt><dd>名单可以来自文献，也可以是你自己的结果。两列：基因名和方向。方向可以是带正负号的数（logFC、系数、相关系数），也可以是 up/down、上调/下调。</dd>
+  <dt>自备活人基准（可选）</dt><dd>两列：<code>gene</code> 和 <code>z</code>（带方向的年龄效应）。第 6 章活人数据分析输出的 <code>my_benchmark_z.tsv</code> 就是这种格式。</dd>
+</dl>
+
+<h3 id="c5-read">读结果</h3>
+<figure class="tall"><img src="images/zh/a04_run_report.jpg" alt="死后组织数据报告"><figcaption>图 5-2　体检报告。最上方是结论，下面依次回答三个问题。</figcaption></figure>
+<p>六种算法的含义：</p>
+<div class="tablewrap"><table>
+  <tr><th>代号</th><th>模型包含</th><th>说明</th></tr>
+  <tr><td>H1</td><td>年龄、性别</td><td>不考虑死亡方式，很多已发表研究的做法</td></tr>
+  <tr><td>H2</td><td>H1 + 死亡方式</td><td>只比 H1 多一项，两者的差别只能归因于死亡方式</td></tr>
+  <tr><td>H3</td><td>H2 + 技术变量</td><td>完整校正，通常推荐的版本</td></tr>
+  <tr><td>H4</td><td>只用一类死亡方式的人</td><td>例如只用呼吸机组</td></tr>
+  <tr><td>H5</td><td>只用另一类死亡方式的人</td><td>例如只用快速死亡组</td></tr>
+  <tr><td>H6</td><td>H1 + 前 15 个表达主成分</td><td>模拟常见的“隐变量校正”（PEER 一类）</td></tr>
+</table></div>
+<p>与活人数据比较时的判定标签：</p>
+<div class="tablewrap"><table>
+  <tr><th>标签</th><th>含义</th></tr>
+  <tr><td>改善</td><td>相对 H1，一致性提高量的 95% 区间整体大于 0</td></tr>
+  <tr><td>变差</td><td>区间整体小于 0</td></tr>
+  <tr><td>无差别</td><td>区间跨过 0</td></tr>
+  <tr><td>未重抽</td><td>重抽次数为 0，没有区间，不做判定</td></tr>
+  <tr><td>不可用</td><td>数据缺少需要的列，这种算法算不了</td></tr>
+</table></div>
+<h4>解读检查清单</h4>
+<ul class="check">
+  <li>体检有没有“死亡方式与年龄明显纠缠”的警示？有的话，结论必须同时报告两版，或者采用校正版。</li>
+  <li>推荐依据了几份活人数据？可靠程度标“低”的只展示，不参与判定。</li>
+  <li>两版的相似度是多少？低于 0.8 说明结论对算法很敏感，论文里应该说明。</li>
+  <li>有没有“去主成分（H6）降低了与活人数据的一致性”的警示？有的话，本组织不宜用 PEER 一类的隐变量校正。没有这条警示，也只说明活人数据没有一致反对它（例如全血，去主成分在 3 份可用基准上改善、1 份变差，不提示）。</li>
+  <li>名单中被翻转的基因，活人数据站在哪一边？可比较的基因少于 10 个时，判定多半是“不确定”，不要过度解读。</li>
+</ul>
+
+<h2 id="c6">6　活人数据分析</h2>
+<p>这个过程针对活人的组织或血液数据，例如活检、抽血得到的表达数据。它计算每个基因随年龄的变化，再和已有的活人研究比较。结果可以作为一份新的活人基准，用来比较死后数据的不同算法。</p>
+
+<h4>举个例子</h4>
+<p>你有一份 140 人的肌肉活检芯片数据（从 GEO 下载），想知道它和已有的肌肉衰老研究是否一致，以及以它为参照，GTEx 骨骼肌数据校正死亡方式有没有好处。</p>
+
+<h4>会输出什么</h4>
+<ul>
+  <li><b>问 1</b>：你的结果和内置的同组织活人数据一致吗（排名相关）？</li>
+  <li><b>问 2</b>：以你的数据为参照，GTEx 对应组织的六种算法谁更接近你的数据？这一项需要先设置 GTEx 目录。</li>
+  <li><b><code>my_benchmark_z.tsv</code></b>：逐基因年龄 z 值，可以作为自备基准用于第 5 章。</li>
+</ul>
+
+<h4>数据要求</h4>
+<ul>
+  <li>和第 5 章相同，但不需要死亡方式列。</li>
+  <li>芯片数据通常已经标准化并取过对数，表达值类型选 <span class="ui">已取对数</span>。</li>
+  <li>有批次信息时，把它作为分类协变量。</li>
+</ul>
+
+<h3>操作步骤</h3>
+<ol class="steps">
+  <li>点顶部菜单 <span class="ui">分析</span>，选 <span class="ui">活人数据</span>。</li>
+  <li>选择表达表和样本表。样本表里名为 <code>batch</code> 的列会自动勾成分类协变量。</li>
+  <li>选择表达值类型和对应的 GTEx 组织。</li>
+  <li>点 <span class="ui">开始分析</span>，完成后点 <span class="ui">查看报告</span>。</li>
+</ol>
+<figure><img src="images/zh/a05_living_form.jpg" alt="活人数据表单"><figcaption>图 6-1　活人数据表单（示例文件：肌肉活检）。</figcaption></figure>
+<figure><img src="images/zh/a06_living_report.jpg" alt="活人数据报告"><figcaption>图 6-2　活人数据报告。示例数据与内置肌肉研究的一致性为 +0.44。</figcaption></figure>
+<h4>解读检查清单</h4>
+<ul class="check">
+  <li>问 1 的一致性低于 0.1？说明你的数据和已有研究差别很大，可能是人群、取材部位或平台不同。用这样的数据作参照要谨慎。</li>
+  <li>问 2 中 H3 判“改善”，说明在你的数据看来，GTEx 这个组织应该校正死亡方式。</li>
+</ul>
+
+<h2 id="c7">7　复查已发表名单</h2>
+<p>这个过程把衰老基因名单放到 GTEx 上重算。名单可以是你自己以前的结果，也可以是你打算从文献里借来做候选基因的名单。软件对同一批捐献者分别用不校正（H1）和完整校正（H3）计算每个基因的年龄效应，找出不校正时与名单同向、校正后方向相反的基因，再看活人数据支持哪一边。所选组织没有活人数据时，只报告翻转情况，判定显示“无活人基准”。一次可以复查多份名单。</p>
+
+<h4>举个例子</h4>
+<p>你打算从一篇论文报告的 300 个血液衰老基因里挑几个做后续实验，想先知道哪些基因在考虑死亡方式后方向会反过来，免得挑到不稳定的基因。</p>
+
+<h4>会输出什么</h4>
+<ul>
+  <li>每份名单 × 组织一行：名单基因数、能在 GTEx 中找到的基因数、被翻转的基因数和比例；</li>
+  <li>与活人数据比较：被翻转的基因中，活人数据站在校正后一侧的比例和 95% 区间，以及判定；</li>
+  <li>重抽次数大于 0 时，每个组织另做一次与活人数据的比较，并给出推荐算法。</li>
+</ul>
+
+<h4>数据要求</h4>
+<ul>
+  <li>需要 GTEx v10 的计数文件和两个注释文件。本机没有的组织，点 <span class="ui">开始分析</span> 后软件会先从 GTEx 官方下载（见第 7 章“从 GTEx 官方下载数据”）；已经下载好的，可以在 <span class="ui">分析</span> 页底部填写文件夹（下面第 1 步）。</li>
+  <li>名单文件两列：基因名和方向，格式同第 5 章的“已发表名单”。</li>
+</ul>
+
+<h3>操作步骤</h3>
+<ol class="steps">
+  <li>（已经下载好 GTEx 文件时才需要这一步，否则跳过）展开 <span class="ui">分析</span> 页最下方的 <span class="ui">GTEx 数据</span>，在 <span class="ui">已有下载好的 GTEx 文件？填写文件夹</span> 下：
+    <ul>
+      <li>在 <span class="ui">计数目录</span> 中填存放 <code>gene_reads_v10_*.gct.gz</code> 的文件夹；</li>
+      <li>在 <span class="ui">样本信息目录</span> 中填存放两个 <code>GTEx_Analysis_v10_Annotations_*.txt</code> 的文件夹；</li>
+      <li>点 <span class="ui">保存</span>，显示“已连接：N 个组织”即成功。</li>
+    </ul>
+    在资源管理器的地址栏可以复制文件夹的完整路径。</li>
+  <li>选 <span class="ui">复查已发表名单</span> 模式。</li>
+  <li>每份名单填一行：名称（如 <code>Smith2020</code>）、GTEx 组织、名单文件。点 <span class="ui">+ 添加一篇</span> 增加一行。组织名后面带 <span class="ui">⤓ xx MB</span> 的表示本机还没有，表格下方会列出开始分析时要下载的组织和总大小。</li>
+  <li>填重抽次数。0 最快，只做名单复查；大于 0 时还会在组织层面与活人数据比较。</li>
+  <li>点 <span class="ui">开始分析</span>。完成后点顶部菜单 <span class="ui">文献复查</span> 查看结果。</li>
+</ol>
+<figure class="tall"><img src="images/zh/a07_batch_form.jpg" alt="批量复查表单"><figcaption>图 7-1　一次复查两份名单。页面最下方是 GTEx 数据设置。</figcaption></figure>
+<figure><img src="images/zh/a08_papers.jpg" alt="文献复查结果"><figcaption>图 7-2　文献复查结果。点是“活人站在校正后一侧”的比例，横线是 95% 区间，灰色短竖线是随机水平：随机挑同样多、同样“容易翻”的基因翻过来时的期望比例，一般不是 50%。表中“名单与活人一致”是整份名单与活人方向一致的比例，后面的“随机”是两者无关时的期望（通常接近 50%）。</figcaption></figure>
+<h4>解读检查清单</h4>
+<ul class="check">
+  <li>匹配上的基因占名单多少？低于七成时，复查只覆盖了名单的一部分，结论要打折扣。</li>
+  <li>先看“名单与活人一致”：区间整体低于后面的随机期望，说明整份名单的方向与活人相反；整体高于它，说明名单与活人一致。</li>
+  <li>再看被翻转的基因：活人数据的区间整体在灰色竖线右边，说明翻转后的方向得到活人支持，而且高于随机水平。</li>
+  <li>区间整体在灰色竖线左边：活人站在名单一侧，校正可能过头。</li>
+  <li>区间跨过灰色竖线，或可比较的基因很少：与随机水平无差别，不要据此下结论。</li>
+</ul>
+<div class="note"><b>提示</b>同一次任务里的名单即使文件名相同，也会分开保存，不会互相覆盖。</div>
+
+<h3 id="gtex-download">从 GTEx 官方下载数据</h3>
+<p>复查已发表名单和基因页的原始表达散点要用 GTEx v10 的原始文件。软件自带的只是算好的结果，原始文件（54 个组织共约 1 GB）没有打包，需要时从 GTEx 官方的公开存储下载，不用登录。有三个入口：</p>
+<ul>
+  <li><span class="ui">分析</span> 页最下方的 <span class="ui">GTEx 数据</span> → <span class="ui">从 GTEx 官方下载</span>：勾选组织（每个后面写着大小），点 <span class="ui">下载所选</span>；</li>
+  <li>基因页点 <span class="ui">加载散点</span> 时，本机没有这个组织就列出要下载的文件和大小，点 <span class="ui">下载并画图</span>；</li>
+  <li>复查名单时选了本机没有的组织，点 <span class="ui">开始分析</span> 后先下载，进度写在分析日志里。</li>
+</ul>
+<p>下载的规矩：</p>
+<ul>
+  <li>只下载、不上传。第一次另需下载两个样本信息文件（约 37 MB），以后不再下载。</li>
+  <li>固定下载 v10，与软件内置结果和论文用的是同一份文件。每个文件下完都核对 MD5（GTEx 官方给出的校验值），对不上就删掉重下。</li>
+  <li>保存位置：已经填写过 GTEx 文件夹、并且里面是 GTEx 官方 v10 文件的，补进那个文件夹；否则（没填过，或填的是体验数据里的模拟版），放在结果文件夹下的 <code>gtex_v10\counts</code> 和 <code>gtex_v10\meta</code>，并自动设为 GTEx 文件夹。</li>
+  <li>可以随时点 <span class="ui">取消</span>。没下完的部分保留为 <code>.part</code> 文件，下次接着下。</li>
+  <li>连不上时（国内部分网络访问 storage.googleapis.com 不稳定），界面会列出每个文件的下载地址和该放的文件夹，用浏览器手动下载放进去即可。</li>
+</ul>
+<div class="note"><b>提示</b>有镜像地址时，可以在启动前设置环境变量 <code>AGECHECK_GTEX_URL</code>，目录结构须与官方相同。命令行用 <code>fetch-gtex</code> 子命令下载，见附录 B。</div>
+
+<p class="part">第三部分　浏览内置结果</p>
+
+<h2 id="c8">8　总览、组织、基因、对比</h2>
+<p>软件里已经算好了 GTEx v10 全部 54 个组织的结果，不准备任何数据也能浏览。</p>
+
+<h3 id="c8-1">8.1　总览</h3>
+<p>每个组织一行，点任意一行进入该组织的页面。各列的含义：</p>
+<div class="tablewrap"><table>
+  <tr><th>列</th><th>含义</th></tr>
+  <tr><td>n</td><td>捐献者人数</td></tr>
+  <tr><td>ρ</td><td>死亡分级与年龄的排名相关。越大，年轻人越集中在呼吸机组</td></tr>
+  <tr><td>死前用呼吸机：年轻 / 年长</td><td>年龄低于中位数和高于中位数的人中，死于呼吸机的比例</td></tr>
+  <tr><td>两版相似度</td><td>H1 和 H3 逐基因结果的排名相关，1 表示完全一样</td></tr>
+  <tr><td>衰老基因 H1 → H3</td><td>FDR &lt; 0.05 的基因数，校正前 → 校正后</td></tr>
+  <tr><td>方向被翻转的基因</td><td>两版方向相反，且至少一版显著的基因数</td></tr>
+  <tr><td>活人基准</td><td>该组织内置的活人数据份数</td></tr>
+  <tr><td>判定</td><td>校正有益、校正过头、两版都报告，或无活人对照</td></tr>
+</table></div>
+<p>用 <span class="ui">排序</span> 可以按纠缠程度或两版差别排序；勾 <span class="ui">只看有活人对照的</span> 只显示有活人数据的组织。</p>
+
+<h3 id="c8-2">8.2　组织</h3>
+<figure class="tall"><img src="images/zh/b02_tissue.jpg" alt="组织页"><figcaption>图 8-1　全血的组织页。</figcaption></figure>
+<p>从上到下依次是：</p>
+<ul>
+  <li><b>判定框</b>：结论和每份活人数据的具体数字；</li>
+  <li><b>警示</b>：纠缠、相关过强、去主成分降低与活人数据的一致性等；</li>
+  <li><b>四个关键数字</b>；</li>
+  <li><b>各年龄段的死亡方式</b>：堆叠柱状图，能直接看出年轻人是否集中在呼吸机组；</li>
+  <li><b>哪种算法最像活人</b>：每份活人数据一组，点是相对 H1 的提高量，横线是 95% 区间，0 线右侧表示更接近活人；</li>
+  <li><b>校正前后对比</b>：每个点是一个基因，横轴是 H1 的 t，纵轴是 H3 的 t，橙色是方向被翻转的基因；</li>
+  <li><b>基因列表</b>：可以排序、只看翻转的基因、导出。</li>
+</ul>
+
+<h3 id="c8-3">8.3　基因</h3>
+<p>在搜索框或页面输入框中输入基因名，例如 <code>EDA2R</code>。</p>
+<figure class="tall"><img src="images/zh/b03_gene.jpg" alt="基因页"><figcaption>图 8-2　EDA2R 在 50 个组织中的年龄效应。灰点是不校正，彩点是校正后；右侧三角表示活人数据的方向。</figcaption></figure>
+<p>页面下方可以选一个组织，点 <span class="ui">加载散点</span>，查看每个捐献者的原始表达与年龄，点的颜色表示死亡方式。本机还没有这个组织的 GTEx 文件时，会先列出要下载的文件和大小（一个组织 1–40 MB；第一次另需约 37 MB 的样本信息文件），点 <span class="ui">下载并画图</span> 才开始下载，下完自动画图（见第 7 章“从 GTEx 官方下载数据”）。实线是每类死亡方式内部的趋势，虚线是所有人混在一起的趋势。如果分开看都在下降、合起来却不降，这就是死亡方式造成的假象。</p>
+
+<h3 id="c8-4">8.4　对比</h3>
+<p>任选两个组织和一种算法，看它们的衰老基因是否相似。蓝点是两边都明显（|t| &gt; 3）的基因，上方会写出共同基因数、相关系数，以及这些明显基因中方向一致的比例。</p>
+<figure><img src="images/zh/b04_compare.jpg" alt="对比页"><figcaption>图 8-3　全血 × 骨骼肌（H3）。</figcaption></figure>
+
+<h2 id="c9">9　活人基准、文献复查、说明与导出</h2>
+<h3 id="c9-1">9.1　活人基准</h3>
+<p>列出内置的 17 份活人数据，覆盖 10 个 GTEx 组织：全血、骨骼肌、皮下脂肪、两种皮肤、肺、乳腺、横结肠、乙状结肠、回肠。每份都标了可靠程度（高、中、低），依据是同一组织的几份活人数据彼此是否一致。“低”的只用于展示，不参与判定。</p>
+<figure class="tall"><img src="images/zh/b05_bench.jpg" alt="活人基准页"><figcaption>图 9-1　活人基准页。热图显示同组织几份活人数据之间的一致性。</figcaption></figure>
+
+<h3 id="c9-2">9.2　文献复查</h3>
+<p>显示所有已复查名单的结果，包括第 7 章刚做的复查（图 7-2）。点 <span class="ui">导入批量结果</span> 可以载入在别处（例如命令行）算好的 <code>batch_summary.tsv</code>。不是作者原始发表的名单（候选名单或独立重建的名单）会单独标出。</p>
+
+<h3 id="c9-3">9.3　说明与导出</h3>
+<figure class="tall"><img src="images/zh/b06_about.jpg" alt="说明与导出页"><figcaption>图 9-2　说明与导出页。</figcaption></figure>
+<ul>
+  <li>命令行写法（见<a href="#ax-b">附录 B</a>）；</li>
+  <li><span class="ui">下载组织汇总表</span>：总览页的全部数据；</li>
+  <li><span class="ui">内置活人基准</span>：基准清单；</li>
+  <li>引用与许可：每份活人数据的来源和许可（见<a href="#ax-e">附录 E</a>）。</li>
+</ul>
+
+<p class="part">第四部分　结果与数据</p>
+
+<h2 id="c10">10　输出文件</h2>
+<p>每次分析的结果都在 <code>AgeCheck_workspace\jobs\&lt;任务编号&gt;\out\</code> 中。在分析记录里点 <span class="ui">打开文件夹</span> 可以直接打开，点 <span class="ui">日志</span> 查看运行过程，点 <span class="ui">删除</span> 删掉这条记录及其结果。</p>
+<figure class="tall"><img src="images/zh/a03_jobs.jpg" alt="分析记录"><figcaption>图 10-1　分析记录。</figcaption></figure>
+<div class="tablewrap"><table>
+  <tr><th>文件</th><th>来自</th><th>内容</th></tr>
+  <tr><td><code>report.html</code></td><td>第 5、6 章</td><td>体检报告，即 <span class="ui">查看报告</span> 打开的页面</td></tr>
+  <tr><td><code>genes_age_t.tsv</code></td><td>第 5 章</td><td>每行一个基因：<code>H1</code>–<code>H6</code> 是各算法的年龄 t 值；<code>q_H1</code>、<code>q_H3</code> 是 FDR；<code>flipped_by_H3</code> 表示两版方向相反且至少一版 FDR &lt; 0.05</td></tr>
+  <tr><td><code>concordance.tsv</code></td><td>第 5 章</td><td>每行一份基准 × 一种算法：<code>M1</code> 一致性、<code>agree</code> 同意概率、<code>dM1</code> 相对 H1 的提高、<code>lo95</code>/<code>hi95</code> 区间、<code>label</code> 判定</td></tr>
+  <tr><td><code>recheck_flipped.tsv</code></td><td>第 5 章</td><td>上传了基因名单时，被翻转的基因</td></tr>
+  <tr><td><code>my_benchmark_z.tsv</code></td><td>第 6 章</td><td>你的数据的逐基因年龄 z（<code>gene</code>、<code>z</code>）</td></tr>
+  <tr><td><code>consistency.tsv</code></td><td>第 6 章</td><td>你的数据与内置基准的一致性</td></tr>
+  <tr><td><code>batch_summary.tsv</code></td><td>第 7 章</td><td>每份名单 × 组织一行，主要列：<code>n_list</code> 名单基因数、<code>n_matched</code> 匹配数、<code>n_flipped</code>/<code>frac_flipped</code> 翻转数和比例、<code>p_bench_sides_H3</code> 活人站校正后一侧的比例及区间、<code>verdict</code> 判定、<code>tissue_recommendation</code> 组织推荐</td></tr>
+  <tr><td><code>flipped__文章__组织.tsv</code></td><td>第 7 章</td><td>该名单被翻转的基因</td></tr>
+  <tr><td><code>concordance__组织.tsv</code></td><td>第 7 章</td><td>重抽次数大于 0 时，该组织与活人数据的比较</td></tr>
+</table></div>
+<p class="muted">TSV 文件用 Excel 打开时，选择“制表符分隔”即可。</p>
+
+<h2 id="c11">11　准备自己的数据</h2>
+<h3>表达表</h3>
+<ul>
+  <li>第一列必须是<b>基因名</b>（HGNC 符号，如 <code>TP53</code>），不能是探针号或 Ensembl 编号。名字不同的基因无法与活人数据和基因名单对上。</li>
+  <li>之后每列一个样本，第一行是样本名。</li>
+  <li>不要留空格；缺失值请删去所在行。</li>
+</ul>
+<h3>样本表</h3>
+<div class="tablewrap"><table>
+  <tr><th>列名</th><th>是否必需</th><th>写法</th></tr>
+  <tr><td><code>sample</code></td><td>必需</td><td>与表达表列名完全一致（区分大小写）</td></tr>
+  <tr><td><code>age</code></td><td>必需</td><td>年龄，数字。只有年龄段时填中点，例如 60–69 填 65</td></tr>
+  <tr><td><code>sex</code></td><td>建议</td><td>F/M、female/male、女/男、2/1 都可以</td></tr>
+  <tr><td>死亡方式列</td><td>建议</td><td>列名任意，在表单中指定。0–4 或文字类别</td></tr>
+  <tr><td>技术变量</td><td>可选</td><td>RIN、缺血时间等数值</td></tr>
+  <tr><td>其他协变量</td><td>可选</td><td>批次（文字）、BMI（数字）等</td></tr>
+</table></div>
+<h3>常见数据来源怎么整理</h3>
+<dl class="def">
+  <dt>GTEx</dt><dd>
+    <ul>
+      <li>复查已发表名单（第 7 章）直接用官方下载的文件，不需要整理。</li>
+      <li>如果想用第 5 章分析 GTEx 的一部分样本，把计数文件去掉前两行，以 <code>Description</code> 列作为第一列；再从两个注释文件中取 <code>AGE</code>、<code>SEX</code>、<code>DTHHRDY</code>、<code>SMRIN</code>、<code>SMTSISCH</code>，合并成样本表。</li>
+    </ul></dd>
+  <dt>GEO 芯片数据</dt><dd>series matrix 的行是探针号，要用平台注释（GPL）换成基因名。同一基因有多个探针时，软件会自动取平均。年龄、性别在 <code>!Sample_characteristics</code> 行中。表达值类型选“已取对数”。</dd>
+  <dt>RNA-seq</dt><dd>有原始计数就选“原始计数”；只有 TPM/FPKM 就选“TPM / FPKM”。</dd>
+  <dt>论文补充表</dt><dd>保留基因名和方向两列，放在最前面，另存为 CSV。</dd>
+</dl>
+
+<h2 id="c12">12　计算方法</h2>
+<p>本章写给想知道“具体怎么算”的读者。</p>
+<h3>预处理</h3>
+<ul>
+  <li>原始计数：每个样本换算为 CPM；保留至少 20% 样本中 CPM ≥ 1 的基因；取 log2(CPM + 1)；</li>
+  <li>TPM / FPKM 和已取对数的数据：去掉平均表达最低的 25% 基因；</li>
+  <li>最后每个基因标准化（减均值、除以标准差），所以年龄效应的单位是“标准差 / 10 岁”。</li>
+</ul>
+<h3>逐基因回归</h3>
+<p>对每个基因用最小二乘拟合：表达 = 截距 + b × (年龄 / 10) + 其他协变量。各算法只是协变量不同（见第 5 章的表）。死亡方式按类别处理，即每个类别一个哑变量，不当作 0–4 的数值。年龄的 t 值 = b ÷ b 的标准误。自由度为样本数减去模型参数个数，FDR 用 Benjamini–Hochberg 方法计算。如果年龄能被其他协变量完全表示，软件拒绝计算。</p>
+<h3>与活人数据比较</h3>
+<ul>
+  <li><b>一致性 M1</b>：死后数据逐基因年龄 t 与活人数据逐基因 z 的 Spearman 排名相关，至少需要 50 个共同基因。</li>
+  <li><b>95% 区间</b>：按捐献者有放回重抽，重新拟合并计算 M1 与提高量，取 2.5% 和 97.5% 分位数。</li>
+  <li><b>同意概率</b>：由 M1 换算，表示随便挑两个基因，两边对“谁更随年龄上升”看法一致的近似概率。</li>
+</ul>
+<h3>体检的警示规则</h3>
+<p>满足以下任一条件即提示“死亡方式与年龄明显纠缠”：</p>
+<ul>
+  <li>死亡分级与年龄的相关 ρ &gt; 0.2；</li>
+  <li>年轻组和年长组的呼吸机比例相差超过 15 个百分点；</li>
+  <li>各死亡方式之间年龄差异显著（Kruskal–Wallis p &lt; 0.01），且年龄中位数最多相差 10 岁以上。</li>
+</ul>
+<p>ρ &gt; 0.35 时另外提示：校正会连带扣掉一部分真实年龄信号。H4、H5 的人数不足 30 时，提示结果不可靠。</p>
+<h3>推荐规则</h3>
+<p>只用可靠程度为高或中的活人数据：</p>
+<ul>
+  <li>H3 有“改善”且没有“变差”，推荐 H3；</li>
+  <li>只有“变差”，推荐 H1，并提示可能校正过头；</li>
+  <li>两种都有，或全部“无差别”，或没有可用的活人数据，两版都报告。</li>
+</ul>
+<p>H6（去主成分）的警示同样只看可用的活人数据：没有任何一份显示 H6“改善”，并且至少一份显示 H6“变差”，或至少一份上 H6 相对 H1 提高量的 95% 区间整体低于 H3 的区间时，提示“去主成分在本组织降低了与活人数据的一致性”。H6 有“改善”也有“变差”时（如全血）不提示。</p>
+<h3>已发表名单复查</h3>
+<ul>
+  <li><b>被翻转</b>：H1 的方向与名单相同，而 H3 的方向不同。</li>
+  <li><b>活人站哪边</b>：在被翻转且有活人数据的基因中，活人方向与 H3 相同的比例，区间用 Wilson 方法。</li>
+  <li><b>名单与活人一致</b>：名单里有活人数据的基因中，名单方向与活人方向相同的比例（Wilson 区间）；随机期望 = 名单上调占比 × 活人上调占比 + 两者下调占比之积。</li>
+  <li><b>随机水平</b>：能被判为翻转的基因，前提是不校正时与名单同向，而它们里活人方向常常本来就与名单相反，所以随机期望一般不是 50%。做法：在“不校正时与名单同向、且有活人数据”的基因里，按不校正时的 |t| 分十组，求各组中活人与名单相反的比例，再按翻转基因的 |t| 取平均。</li>
+  <li><b>判定</b>：区间下限高于随机水平，判“活人站在校正后一侧（高于随机水平）”；上限低于随机水平，判“站在已发表一侧”；否则“与随机水平无差别”。</li>
+</ul>
+
+<p class="part">附录</p>
+
+<h2 id="ax-a">附录 A　示例文件</h2>
+<p>程序文件夹中的 <code>体验数据</code> 全部是模拟数据，不是任何真实研究或真实 GTEx 的数据。模拟时按我们的研究发现设定：年轻捐献者多为呼吸机死亡，并且这类捐献者的血液看起来“更老”。所以练习时会看到典型现象，真实数据的效果通常没有这么强。</p>
+<div class="tablewrap"><table>
+  <tr><th>文件</th><th>格式</th><th>用于</th></tr>
+  <tr><td><code>01_死后组织_全血\counts_全血计数.tsv</code></td><td>原始计数，320 样本 × 4,000 基因</td><td>第 4、5 章</td></tr>
+  <tr><td><code>01_死后组织_全血\samples_样本信息.tsv</code></td><td>sample、age、sex、hardy、rin、ischemic_time</td><td>第 4、5 章</td></tr>
+  <tr><td><code>02_活人数据_肌肉活检\expression_log2_肌肉表达.csv</code></td><td>log2 表达，140 人，样本名为 GSM 编号</td><td>第 6 章</td></tr>
+  <tr><td><code>02_活人数据_肌肉活检\samples_样本信息.csv</code></td><td>sample、age、sex、batch</td><td>第 6 章</td></tr>
+  <tr><td><code>03_已发表名单\论文A_补充表S3_血液衰老基因.csv</code></td><td>gene、logFC、adj.P.Val</td><td>第 5 章（已发表名单）</td></tr>
+  <tr><td><code>03_已发表名单\论文A_简版名单_up_down.tsv</code></td><td>gene、direction（up/down）</td><td>第 5 章</td></tr>
+  <tr><td><code>04_批量复查\mini_GTEx\</code></td><td>GTEx v10 官方格式的缩小版（全血、骨骼肌）</td><td>第 7 章（GTEx 目录）</td></tr>
+  <tr><td><code>04_批量复查\名单\</code></td><td>两篇“论文”的名单</td><td>第 7 章</td></tr>
+  <tr><td><code>04_批量复查\papers_文章列表.tsv</code></td><td>命令行批量复查用的名单清单</td><td>附录 B</td></tr>
+</table></div>
+
+<h2 id="ax-b">附录 B　命令行用法</h2>
+<p>源码版需要 Python 3.9 以上，以及 numpy、pandas、scipy。在源码文件夹中运行，下面每一行都是一条完整命令：</p>
+<pre>python -I agecheck_cli.py run --counts 计数.tsv --samples 样本.tsv --tissue-label 名称 --death-col hardy --tech-cols rin ischemic_time --gtex-tissue "Whole Blood" --out 结果目录
+python -I agecheck_cli.py living --expr 表达.csv --samples 样本.csv --expr-type log --label 名称 --out 结果目录
+python -I agecheck_cli.py fetch-gtex --out GTEx目录 --tissue "Whole Blood" "Muscle - Skeletal"
+python -I agecheck_cli.py batch --papers papers.tsv --counts-dir GTEx目录\counts --meta-dir GTEx目录\meta --out 结果目录
+python -I agecheck_cli.py view</pre>
+<p>界面中的每个选项都有对应的命令行参数，结果与界面完全相同。运行 <code>python -I agecheck_cli.py run -h</code> 可以查看全部参数。批量复查时，<code>papers.tsv</code> 需要 <code>paper_id</code>、<code>gtex_tissue</code>、<code>list_file</code> 三列，可选 <code>list_source</code>（<code>published</code>、<code>candidate</code>、<code>reconstructed</code>）。<code>fetch-gtex</code> 从 GTEx 官方下载 v10 文件（核对 MD5，可断点续传），<code>--list</code> 列出可下载的组织和大小，<code>--all</code> 下载全部 54 个组织。</p>
+<p>Linux 和 macOS 上，运行 <code>./start_viewer.sh</code> 打开界面，界面会在浏览器中显示。</p>
+
+<h2 id="ax-c">附录 C　常见问题</h2>
+<div class="tablewrap"><table>
+  <tr><th>现象</th><th>原因与处理</th></tr>
+  <tr><td>提示“样本表缺少 sample 或 age 列”</td><td>列名必须是小写的 <code>sample</code> 和 <code>age</code></td></tr>
+  <tr><td>提示“年龄效应无法与协变量分开估计”</td><td>某个协变量和年龄完全对应，去掉它再分析</td></tr>
+  <tr><td>分析出错，日志说样本对不上</td><td>样本表的 sample 和表达表的列名不一致（大小写、空格、后缀）</td></tr>
+  <tr><td>“对应的 GTEx 组织”里没有我要的组织</td><td>只有 10 个组织有内置活人数据，不选也能分析</td></tr>
+  <tr><td>批量复查提示“组织不可用”</td><td>GTEx 计数目录中没有这个组织的文件，或注释文件不对</td></tr>
+  <tr><td>GTEx 文件下载失败</td><td>网络连不上 GTEx 官方存储（storage.googleapis.com）。界面会列出每个文件的下载地址和该放的文件夹：用浏览器手动下载、放进去后再点一次即可。也可以换一个网络，没下完的部分会接着下</td></tr>
+  <tr><td>分析一直“排队中”</td><td>前一个分析还在运行，分析按顺序一个一个进行</td></tr>
+  <tr><td>很慢</td><td>重抽次数越大越慢。先用 0 或 50 试，确认没问题再用 200</td></tr>
+  <tr><td>程序打不开或一闪而过</td><td>查看 <code>AgeCheck_workspace\agecheck.log</code>。若提示缺少 WebView2，到微软官网安装 Microsoft Edge WebView2 Runtime</td></tr>
+  <tr><td>导出的图片或表格在哪里</td><td>弹出保存对话框时，就在你选的位置；没有弹出时，在 Windows 的“下载”文件夹</td></tr>
+</table></div>
+
+<h2 id="ax-d">附录 D　名词表</h2>
+<dl class="def">
+  <dt>死亡方式（Hardy 分级）</dt><dd>GTEx 对捐献者死亡过程的记录：0 呼吸机，1 意外快速死亡，2 自然快速死亡，3 中速死亡，4 缓慢死亡。</dd>
+  <dt>混杂</dt><dd>一个因素同时和年龄、基因表达有关，使“它的影响”被误当成“年龄的影响”。</dd>
+  <dt>校正</dt><dd>在模型中加入某个因素，把它的影响扣除。</dd>
+  <dt>活人基准</dt><dd>来自活人的衰老研究结果，用作参照，比较死后数据的不同做法。</dd>
+  <dt>t 值</dt><dd>年龄效应除以它的标准误。正负号表示升高或降低，绝对值越大越明确。</dd>
+  <dt>FDR</dt><dd>错误发现率。同时检验成千上万个基因时用来控制假阳性，FDR &lt; 0.05 视为显著。</dd>
+  <dt>一致性（M1）</dt><dd>两份逐基因结果的排名相关，−1 到 +1；负数表示方向相反。</dd>
+  <dt>重抽（自助法）</dt><dd>从样本中有放回地反复抽取，重算统计量，用来得到区间。</dd>
+  <dt>被翻转的基因</dt><dd>不校正时方向与参照相同，校正后方向相反的基因。</dd>
+</dl>
+
+<h2 id="ax-e">附录 E　引用与许可</h2>
+<p>AgeCheck 的方法来自课题“死亡方式如何扭曲人体组织的衰老信号”。GTEx 数据来自 GTEx Consortium（v10，dbGaP phs000424）。内置的 17 份活人基准只包含逐基因汇总统计量，不含个人数据；来源包括 CC BY 许可的论文、GEO 和 EMBL-EBI，都允许注明出处后再分发。使用时请引用程序文件夹中 <code>ATTRIBUTION.md</code> 列出的原始研究。</p>
+</main>
+</div>
+</body>
+</html>

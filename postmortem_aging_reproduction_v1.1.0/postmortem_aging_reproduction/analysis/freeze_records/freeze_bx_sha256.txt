@@ -1,0 +1,140 @@
+# frozen 2026-10-30T21:21:15
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+a888d5192d311d63b63891d8c6c648cec05acd14378305addccdea876c16b86d  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 修订 bx-1：首轮 esummary 返回体缺 result 而中断；仅加缓存与重试、批次 150→100，检索式与规则不变
+# frozen 2026-10-30T21:23:58
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 修订 bx-2：新增 ArrayExpress 补充脚本 bx_ae.py（rules_benchmark_search.md第一节已写明 ArrayExpress 为补充来源；分级数字条件与 GEO 相同）
+# frozen 2026-10-30T21:32:09
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 修订 bx-3：串行读取样本字段约每分钟 9 个、全部需约 5 小时；新增 bx_prefetch.py 只做并行预下载（同一 URL 与文件名，不解析），bx_fields.py 复用已下载原文，结果不变
+# frozen 2026-10-30T21:33:25
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 修订 bx-4：为使下载在会话退出后继续，停止会话内的 bx_fields/bx_ae 进程，删除各自最新写入的一个原文（防止写到一半），改由 bx_run_detached.ps1 以独立进程续跑；分析逻辑不变
+# frozen 2026-10-30T22:10:27
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 修订 bx-5：下载进程曾中断。新增 bx_start_all.ps1，用于续跑；分析逻辑不变
+# frozen 2026-10-31T00:50:34
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 修订 bx-6：bx_start_all.ps1 含中文，Windows PowerShell 5.1 按 GBK 读取导致解析失败；改为纯 ASCII，并在 ArrayExpress/预下载已运行时不重复启动
+# frozen 2026-10-31T00:51:54
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+# 2026-10-31 下载 A 级候选（bx_dl.py）。较候选清单调整：E-MTAB-4385 实为甲基化芯片（idat），剔除；乳腺 GSE164694 原始包 16 GB 且样本数是 GSE164641 的两倍（含甲基化），改用同一研究的 GSE164641 测序计数
+# frozen 2026-10-31T09:10:22
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+a8742be5ef6928a684d0e59a90ec74273511a51ac3fe24489a8ecfb1c2c3f963  code\bx\bx_dl.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+884cfd1270999631611f8c5bd0dbefa497c705dc91dd8c3575784b89306cdc5e  code\bx\bx_review.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+0513ff0cff4b15ab19b334b998e09c2bcd2124c7b7bc797191dfad6c0e405902  code\bx\bx_subsets.py
+# frozen 2026-10-31T09:11:13 rules_benchmark_addition.md（读取表达值之前）
+f4f6e3136193ceb1b6030676b406f6f75038ac8750f1d2c341f8864f25893164  rules_benchmark_addition.md
+# 修订 bx-7（偏离 rules_benchmark_addition.md第一节第 2 条，读取表达值之前决定）：要求不用 FTP（不稳定，并发后 503）。GEO series matrix 只在 FTP 提供，故改用网页接口下载补充文件：GSE161023、GSE65907（28277 探针版）、GSE56045、GSE53195、GSE58137 用非标准化矩阵，计算时统一 log2 + 分位数标准化；GSE95674 用作者标准化矩阵；GSE164641、GSE205725 用逐样本计数包；样本信息改用已下载的样本描述。3 个文件并行。
+# frozen 2026-10-31T09:53:32
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+bfc8f12c8460e14f039c180d7574774e443e9e461097cba532e865314dcd85d4  code\bx\bx_dl.py
+6dc9693a915e1368972afc49fc6a06c0729bbda21eb1042fef02c46e7e4a00e2  code\bx\bx_dl2.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+884cfd1270999631611f8c5bd0dbefa497c705dc91dd8c3575784b89306cdc5e  code\bx\bx_review.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+0513ff0cff4b15ab19b334b998e09c2bcd2124c7b7bc797191dfad6c0e405902  code\bx\bx_subsets.py
+# 修订 bx-7 撤回：GEO 网页下载接口对大文件返回 reCAPTCHA 人机验证页（9 个文件均为 HTML，已删除，未绕过验证）。按决定改回 FTP，3 组并行，仍按 rules_benchmark_addition.md使用 series matrix；平台注释表经网页接口下载正常，保留。
+# 修订 bx-8：NCBI FTP 被限速（3 个连接数分钟 0 字节）。经研究者同意，血液 4 份（GSE56045、GSE65907、GSE53195、GSE58137）改从 EBI 的 GEO 镜像 E-GEOD 下载逐样本标准化数据表（与 series matrix 数值相同），3 个并行（bx_dl_ebi.py）；其余 4 份（GSE161023、GSE95674、GSE164641、GSE205725）与 E-MTAB-8995 保留 1 个 FTP 连接。
+# frozen 2026-10-31T10:00:54
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+bfc8f12c8460e14f039c180d7574774e443e9e461097cba532e865314dcd85d4  code\bx\bx_dl.py
+6dc9693a915e1368972afc49fc6a06c0729bbda21eb1042fef02c46e7e4a00e2  code\bx\bx_dl2.py
+09f89945cdc570c2b34ff80c4151f5aed26d698cb7c28dbe023aa2b5b7b3989e  code\bx\bx_dl_ebi.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+884cfd1270999631611f8c5bd0dbefa497c705dc91dd8c3575784b89306cdc5e  code\bx\bx_review.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+5e420f584c50e47681314cb886fb89587c99070fae45a44ac50295993499cee7  code\bx\bx_selftest.py
+0513ff0cff4b15ab19b334b998e09c2bcd2124c7b7bc797191dfad6c0e405902  code\bx\bx_subsets.py
+# 计算代码冻结（读取表达值之前）：bx_bench.py（10 份新基准 z 值）、bx_judge.py（检验 1、2；合成自检：有混杂判改善，无混杂 |ΔM1|<0.05，与 v9 记录的功效损失现象一致）、bx_selftest.py（含 zfit 合成检验）。rules_benchmark_addition.md的执行细节：GSE193677 部位名 LeftColon/RightColon 分别对应降结肠/升结肠，数据中无 Transverse；GSE56045 协变量用 racegendersite（种族×性别×中心，已含性别）；乳腺两份全为女性，不放协变量
+# frozen 2026-10-31T10:20:37
+eb9ab4932d8b23ff4ee2c413dcc1e8d3d9f11a1c935da9a67ed556a824c087cf  rules_benchmark_search.md
+ba3e448bee0e6ad3f36cf13dec8f342d71ee0070bea22ee76b2892c105293621  code\bx\bx_ae.py
+8ed9175eee9ee2913a6d78fcb24c6f6f86bbd2273e73970b2aaea9c4739fef74  code\bx\bx_bench.py
+bfc8f12c8460e14f039c180d7574774e443e9e461097cba532e865314dcd85d4  code\bx\bx_dl.py
+6dc9693a915e1368972afc49fc6a06c0729bbda21eb1042fef02c46e7e4a00e2  code\bx\bx_dl2.py
+fa2fc6da3eacc978335e8f695e38c3711288fa2c8373590db153643ccb7de4e4  code\bx\bx_dl_ebi.py
+b2abbf7243d9278d813d4cadcd49fe60f6ada084946ea4d712c3809125dec4c8  code\bx\bx_fields.py
+4b7a0730facb96f68daf08f1f54d1a4564eb80cb2f264bad627bb5a81bcadccd  code\bx\bx_freeze.py
+5fac55cf28e39c8f90a534f5db6a8b595b93d0f968beb2487e63f5fdd37bc289  code\bx\bx_grade.py
+98fbed44859d5d4cd7dc5416e25f204da6595aa7d32dc377de676350bc3800fb  code\bx\bx_judge.py
+dcba2de8cd0b138c2c2a28a7d5202b6a6aa68c08c601bed15c747fefda11ad53  code\bx\bx_meta.py
+27be3e45dffa2974875712c2bcd5dde8e037527228fe133873af7d698fc0361a  code\bx\bx_prefetch.py
+884cfd1270999631611f8c5bd0dbefa497c705dc91dd8c3575784b89306cdc5e  code\bx\bx_review.py
+474b612a8d2a1f53de65b3d9339c424e9097ceffa1690a270e3629bf66c8f50a  code\bx\bx_screen1.py
+b0948e8b8e3b42c32c874592873a9ce3c1ebf60f51599c383b827067a5edf54b  code\bx\bx_search.py
+a72eb9ec8bcc5ab64a56f45edc65053e14929c28f5a698f2798a51c082359203  code\bx\bx_selftest.py
+0513ff0cff4b15ab19b334b998e09c2bcd2124c7b7bc797191dfad6c0e405902  code\bx\bx_subsets.py
+20f121f2b8448ec102bfe67f732374251724a98c03047269e64358c40b3fbef0  code\bx\bx_verify.py
+# 运行记录：GSE53195 系列矩阵中作者将检测不到的值记为缺失（47,323 探针中仅 6,281 个无缺失），按冻结规则删去含缺失的基因后剩 3,388 个基因；不改规则，结果中列为局限

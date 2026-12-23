@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgeCheck · Liver</title><style>body{font-family:'Noto Sans SC','Microsoft YaHei',Arial,sans-serif;max-width:980px;margin:32px auto;padding:0 16px;color:#2B3245;background:#F7F6F2;line-height:1.65}
+h1{color:#1F2A44}h2{color:#1F2A44;border-top:1px solid #DDD6C8;padding-top:18px}.q{color:#C8553D;font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}th,td{border:1px solid #DDD6C8;padding:5px 8px;text-align:left}th{background:#E8E3D6}
+.box{background:#FFFDF8;border:1px solid #E2DED3;border-radius:10px;padding:14px 18px;margin:12px 0}.warn{color:#9A3B2A}.small{color:#5A6172;font-size:13px}</style></head><body><h1>衰老信号体检报告：Liver</h1><p class="small">AgeCheck 生成于 2026-10-31 10:53。方法来自“死亡方式如何扭曲人体组织的衰老信号”课题（v5–v9 与新增活人基准）。</p>
+<div class="box"><b>结论：两版都报告</b><br>本组织没有活人基准，无法判断哪一版更对：两版都报告，结论措辞保守。</div>
+<h2><span class="q">问 1：</span>这个组织里，死亡方式和年龄纠缠在一起吗？</h2>
+<p>共 261 位捐献者。死亡分级与年龄的排名相关 ρ = +0.35（课题中 49 个 GTEx 组织的中位数为 0.33，全部为正）。年龄低于中位数（55 岁）的捐献者中 56% 死前用呼吸机，年长者中 30%。</p>
+<div class="scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>死亡分级</th>
+      <th>人数</th>
+      <th>年龄中位数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0 呼吸机</td>
+      <td>94</td>
+      <td>55</td>
+    </tr>
+    <tr>
+      <td>1 暴力或意外快速死亡</td>
+      <td>17</td>
+      <td>45</td>
+    </tr>
+    <tr>
+      <td>2 自然快速死亡</td>
+      <td>111</td>
+      <td>55</td>
+    </tr>
+    <tr>
+      <td>3 中速死亡</td>
+      <td>17</td>
+      <td>65</td>
+    </tr>
+    <tr>
+      <td>4 缓慢死亡</td>
+      <td>22</td>
+      <td>65</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="warn">⚠ 死亡方式与年龄明显纠缠：衰老分析必须检查死亡方式的影响。</p>
+<p class="warn">⚠ 死亡分级与年龄相关较强：校正时会连带扣掉一部分真实年龄信号，校正后“衰老基因”变少不全是假信号被去掉。</p>
+<p class="small">为什么重要：年轻人多死于呼吸机、老人多为自然死亡，而死亡方式本身会改变基因表达。不处理时，“死亡方式的差别”会被当成“年龄的差别”。</p>
+<h2><span class="q">问 2：</span>校正死亡方式前后，衰老结论差多少？</h2>
+<p>两版逐基因年龄效应的相似度 <b>0.70</b>（1 = 完全一样；课题中 42 个组织的中位数为 0.77）。随年龄明显变化的基因（错误发现率 &lt; 0.05）：不校正 <b>1289</b> 个，校正后 <b>23</b> 个；明显基因中校正前后方向相反的 <b>10</b> 个（列在 genes_age_t.tsv 的 flipped_by_H3）。</p>
+<div class="scroll"><table><tr><th>代号</th><th>做法</th></tr><tr><td>H1</td><td>年龄 + 性别（不处理死亡方式）</td></tr><tr><td>H2</td><td>H1 + 死亡方式</td></tr><tr><td>H3</td><td>H2 + 离体时间 + RNA 完整性（完整技术校正）</td></tr><tr><td>H4</td><td>只用呼吸机组</td></tr><tr><td>H5</td><td>只用快速死亡组</td></tr><tr><td>H6</td><td>H1 + 前 15 个主成分（模拟隐变量校正）</td></tr></table></div>
+<h2><span class="q">问 3：</span>哪一版更像活人？</h2>
+<p>本组织没有内置活人基准。可以用 <code>--benchmark 文件</code> 加入自己的活人数据（gene、z 两列）。</p>
+<h2>局限</h2><ul><li>只针对课题发现的偏差（死亡方式、隐变量校正、过度校正），不能保证结果“完全正确”。</li><li>活人基准与 GTEx 的人群、平台不同，只比较“哪一版更接近活人”，不把一致性分数当真值；可靠程度“低”的基准不参与判定。</li><li>大多数 GTEx 组织（脑、心、肝等）没有活人基准，只能报告两版差别。</li><li>内置基准的再分发许可尚待核实，目前仅供内部使用。</li></ul></body></html>

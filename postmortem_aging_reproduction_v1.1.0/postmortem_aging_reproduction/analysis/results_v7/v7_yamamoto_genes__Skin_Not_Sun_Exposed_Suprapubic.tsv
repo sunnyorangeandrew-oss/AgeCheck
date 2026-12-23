@@ -1,0 +1,2 @@
+tissue	n_pub_nonzero	n_pub_in_v10	same_sign_H1	same_sign_H3	n_reversed	frac_reversed	n_reversed_bench	p_bench_sides_H3	lo95	hi95	label	agree_bench_published
+Skin - Not Sun Exposed (Suprapubic)	7547	6729	0.9962847377024818	0.8779907861495021	802	0.11918561450438402	549	0.4990892531876138	0.4574166016624191	0.5407745614930659	不确定	0.6608927381745503

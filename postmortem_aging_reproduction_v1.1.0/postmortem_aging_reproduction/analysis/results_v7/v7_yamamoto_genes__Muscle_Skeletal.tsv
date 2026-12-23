@@ -1,0 +1,2 @@
+tissue	n_pub_nonzero	n_pub_in_v10	same_sign_H1	same_sign_H3	n_reversed	frac_reversed	n_reversed_bench	p_bench_sides_H3	lo95	hi95	label	agree_bench_published
+Muscle - Skeletal	9776	8201	0.9253749542738691	0.6680892574076333	2148	0.2619192781368126	2007	0.672645739910314	0.6518034726323447	0.692828371384608	支持（活体站在校正后一侧）	0.6416541147473641

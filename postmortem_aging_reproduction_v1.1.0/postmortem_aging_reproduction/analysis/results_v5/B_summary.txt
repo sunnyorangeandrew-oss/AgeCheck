@@ -1,0 +1,5 @@
+[B] 队列 28（连续 18），总人数 1448；基因 14569（≥60% 队列中存在）
+[B] 分类：robust=8379; other=4694; composition_artefact=821; revealed_after_correction=655; fibre_marker_excluded=20
+[B-1] OXPHOS 基因中“校正后才出现”3/75（4.0%），其他基因 652/14474（4.5%），Fisher OR=0.88 p=1；OXPHOS 的 z_A1−z_A0 中位数 -1.10；OXPHOS z_A0 中位数 -6.45 → z_A1 -8.18
+[B-2] 组成偏移量（z_A0−z_A1）与单纤维慢肌−快肌差的 Spearman ρ=+0.277（p=1.9e-245，基因 14070，YE 受试者 7）
+[B-3] Voisin 年龄差异基因中本表覆盖 316 个，分类 {'robust': 312, 'fibre_marker_excluded': 3, 'composition_artefact': 1}；与本研究 A0 方向一致率 100.0%

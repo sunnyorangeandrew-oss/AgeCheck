@@ -1,0 +1,35 @@
+pmid	first_author	n_authors	journal	year	volume	pages	doi	title
+36192477	Yamamoto R	7	Nat Commun	2022	13	5803	10.1038/s41467-022-33509-0	Tissue-specific impacts of aging and genetics on gene expression patterns in humans.
+40295347	Arif M	6	Geroscience	2025	47	5917-5936	10.1007/s11357-025-01672-z	Global and tissue-specific transcriptomic dysregulation in human aging: Pathways and predictive biomarkers.
+32997995	Bou Sleiman M	6	Cell Rep	2020	32	108203	10.1016/j.celrep.2020.108203	The Gene-Regulatory Footprint of Aging Highlights Conserved Central Regulators.
+34018656	Dong X	11	Aging Cell	2021	20	e13357	10.1111/acel.13357	Age-related telomere attrition causes aberrant gene expression in sub-telomeric regions.
+41776309	Costa EK	15	Nat Aging	2026	6	636-664	10.1038/s43587-026-01074-6	Multi-tissue transcriptomic aging atlas reveals predictive aging biomarkers in the killifish.
+37277641	Seegren PV	11	Nat Aging	2023	3	796-812	10.1038/s43587-023-00436-8	Reduced mitochondrial calcium uptake in macrophages is a major driver of inflammaging.
+31269015	Komljenovic A	6	PLoS Comput Biol	2019	15	e1007162	10.1371/journal.pcbi.1007162	Cross-species functional modules link proteostasis to human normal aging.
+31315063	Elko EA	8	Free Radic Biol Med	2019	141	438-446	10.1016/j.freeradbiomed.2019.07.011	Age-dependent dysregulation of redox genes may contribute to fibrotic pulmonary disease susceptibility.
+39578560	Jin C	19	Nat Aging	2025	5	275-290	10.1038/s43587-024-00762-5	Molecular and genetic insights into human ovarian aging from single-nuclei multi-omics analyses.
+41675693	Chen M	5	Bioinform Adv	2026	6	vbag026	10.1093/bioadv/vbag026	Age effect explorer: a Shiny application to browse and visualize tissue-specific age-related gene expression changes.
+39988718	Barbera MC	21	Nat Commun	2025	16	1898	10.1038/s41467-025-56918-3	Increased ectodysplasin-A2-receptor EDA2R is a ubiquitous hallmark of aging and mediates parainflammatory responses.
+30970250	Janssens GE	9	Cell Rep	2019	27	467-480.e6	10.1016/j.celrep.2019.03.044	Transcriptomics-Based Screening Identifies Pharmacological Inhibition of Hsp90 as a Means to Defer Aging.
+39069555	Occean JR	22	Nat Commun	2024	15	6357	10.1038/s41467-024-50725-y	Gene body DNA hydroxymethylation restricts the magnitude of transcriptional changes during aging.
+37284017	Zhou X	12	Front Aging Neurosci	2023	15	1153251	10.3389/fnagi.2023.1153251	Molecular differences in brain regional vulnerability to aging between males and females.
+27536236	Brinkmeyer-Langford CL	4	Front Aging Neurosci	2016	8	183	10.3389/fnagi.2016.00183	Aging Shapes the Population-Mean and -Dispersion of Gene Expression in Human Brains.
+36951513	Forst CV	9	FEBS Lett	2023	597	1384-1402	10.1002/1873-3468.14613	Multiscale network analysis identifies potential receptors for SARS-CoV-2 and reveals their tissue-specific and age-dependent expression.
+34741638	de Almeida Chuffa LG	6	J Mol Med (Berl)	2022	100	285-301	10.1007/s00109-021-02161-4	Aging whole blood transcriptome reveals candidate genes for SARS-CoV-2-related vascular and immune alterations.
+41690920	Basrai S	15	Nat Commun	2026	17	2754	10.1038/s41467-026-69430-z	Blood-based epigenetic instability linked to human aging and disease.
+34092006	Ramos-Marquès E	28	Aging Cell	2021	20	e13383	10.1111/acel.13383	Chronological and biological aging of the human left ventricular myocardium: Analysis of microRNAs contribution.
+31637571	Yang J	8	Geroscience	2020	42	353-372	10.1007/s11357-019-00106-x	Human geroprotector discovery by targeting the converging subnetworks of aging and age-related diseases.
+33532126	de Moraes D	7	Aging Dis	2021	12	42-49	10.14336/ad.2020.1112	Prediction of SARS-CoV Interaction with Host Proteins during Lung Aging Reveals a Potential Role for TRIB3 in COVID-19.
+26457177	Su J	9	Skelet Muscle	2015	5	35	10.1186/s13395-015-0059-1	A novel atlas of gene expression in human skeletal muscle reveals molecular changes associated with aging.
+41634462	Gallrein C	7	Nat Aging	2026	6	849-868	10.1038/s43587-026-01067-5	Aging clocks delineate neuron types vulnerable or resilient to neurodegeneration and identify neuroprotective interventions.
+40081573	Rippe C	8	J Biol Chem	2025	301	108400	10.1016/j.jbc.2025.108400	Declining activity of serum response factor in aging aorta in relation to aneurysm progression.
+31706952	Marttila S	4	Mech Ageing Dev	2020	185	111177	10.1016/j.mad.2019.111177	Ageing-associated changes in the expression of lncRNAs in human tissues reflect a transcriptional modulation in ageing pathways.
+35524556	Evangelista JE	13	Nucleic Acids Res	2022	50	W697-W709	10.1093/nar/gkac328	SigCom LINCS: data and metadata search engine for a million gene expression signatures.
+36777183	García-Pérez R	16	Cell Genom	2023	3	100244	10.1016/j.xgen.2022.100244	The landscape of expression and alternative splicing variation across human traits.
+42056282	Soldatkina O	12	Nat Aging	2026	6	1177-1192	10.1038/s43587-026-01098-y	Multimodal data analysis reveals asynchronous aging dynamics across female reproductive organs.
+37211563	Li R	9	Signal Transduct Target Ther	2023	8	206	10.1038/s41392-023-01466-9	Deciphering dynamic changes of the aging transcriptome with COVID-19 progression and convalescence in the human blood.
+37884865	Dos Santos GA	4	BMC Genomics	2023	24	644	10.1186/s12864-023-09756-w	Transcriptomic analysis reveals a tissue-specific loss of identity during ageing and cancer.
+33397975	Chow RD	3	Nat Commun	2021	12	4	10.1038/s41467-020-20323-9	The aging transcriptome and cellular landscape of the human lung in relation to SARS-CoV-2.
+41460210	Batalha CMPF	3	Aging (Albany NY)	2025	17	2916-2949	10.18632/aging.206347	A combination of differential expression and network connectivity analyses identifies a common set of RNA splicing and processing genes altered with age across human tissues.
+31560156	Chatsirisupachai K	4	Aging Cell	2019	18	e13041	10.1111/acel.13041	A human tissue-specific transcriptomic analysis reveals a complex relationship between aging, cancer, and cellular senescence.
+34732773	Nieuwenhuis TO	4	Sci Rep	2021	11	21549	10.1038/s41598-021-00943-x	Tissue, age, sex, and disease patterns of matrisome expression in GTEx transcriptome data.

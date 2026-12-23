@@ -1,0 +1,2 @@
+﻿本文件夹全部是模拟数据，不是任何真实研究或真实 GTEx 的数据，只用于练习 AgeCheck 的操作。
+用法见“快速上手指南\AgeCheck_Quick_Start_zh.html”第 4–7 节。

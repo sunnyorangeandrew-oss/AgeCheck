@@ -1,0 +1,13 @@
+﻿# 衰老分析 v3 规则、代码与输入文件冻结（解析蛋白丰度之前）
+frozen_at 2026-10-29 15:33:06 +08:00
+# 输入：Lewis 2026 GitHub Dustyn-T-Lewis/YvO_2025（2026-10-29 下载）；Kurochkina 2024 补充表 S3（Europe PMC）；GSE343072 样本标题
+c4ac9d4ce1a94c304219160d81df855553070580031733fb097a5ae39274a1ed  analysis\rules_v3.md
+391ec31adf7bbd23aafc3fb0b0af18fe88d16bbef6a9a93cf9ece7b8d6b0d321  analysis\code\v3\v3_analysis.py
+a01355e7b4dc4c19bd32d85122ed7832d1047a3562b9db8fede1603555416f38  analysis\code\v3\v3_selftest.py
+565ab48680d9a29d05133fba28de030f7c6acc77412cdc0d490826b52a05997d  analysis\code\aging_config.py
+924359e011a22c466775e0da6cdb3981d5fdce031111c4b388bfea11bf7705ab  common\scores.py
+200748fd20d8a333203ddc18010691f863a92ed08a5e43d43eab3dde01c62b46  external_data\proteomics_raw\yvo\00_input__YvO_meta.xlsx
+be106e9ba5745b06bc2c9894c3be5a062ad105dca55dc636c1934e8ac557fb8f  external_data\proteomics_raw\yvo\01_normalization__c_data__02_normalized.csv
+4a83ed3db28a1ac67046e5803e0895ef9263241863acbfe0c0658aa479d9b0c6  external_data\proteomics_raw\yvo\00_input__YvO_raw.xlsx
+21f29b1864811ac45c99c5f62b2d52daa5c4690443907eb25dd782f431d3e83f  external_data\proteomics_raw\kurochkina\x\ACEL-23-e14098-s003.xlsx
+fe2a4bb8fe12f546dd9030c5cb1c93ad991d4765bfad48f947d6a574014eeda5  external_data\proteomics_raw\kurochkina\GSE343072_gsm_brief.txt

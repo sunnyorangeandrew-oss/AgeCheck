@@ -1,0 +1,18 @@
+id	gtex_tissue	label	population	n	n_genes	file	source	reliability	note	license
+peters_blood	Whole Blood	全血（Peters 2015 荟萃）	欧洲人群多队列	14983	11779	peters_blood.tsv.gz	Peters et al. 2015 Nat Commun	高	与 GSE53195 一致（ρ 0.55）；原研究已校正细胞计数	CC BY 4.0（Peters 2015 原文许可；补充数据未单独声明，按同一许可注明出处）；派生统计量
+blood_GSE53195	Whole Blood	全血（布里斯班健康家系）	澳大利亚健康家系	858	3388	blood_GSE53195.tsv.gz	GEO GSE53195	高	只有 3,388 个基因（作者将检测不到的值记为缺失）	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+blood_GSE58137	Whole Blood	全血（非裔美国人）	非裔美国人	359	15278	blood_GSE58137.tsv.gz	GEO GSE58137	中	两平台合并	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+mono_GSE56045	Whole Blood	单核细胞（MESA）	美国社区人群	1202	15560	mono_GSE56045.tsv.gz	GEO GSE56045	中	单一细胞类型，不是全血	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+pbmc_GSE65907	Whole Blood	外周血单个核细胞	人群队列	2112	10999	pbmc_GSE65907.tsv.gz	GEO GSE65907	低	与其他血液基准不一致（与 Peters ρ −0.01），不参与推荐判定	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+muscle_meta28	Muscle - Skeletal	骨骼肌（28 个活检队列合并）	活人肌肉活检	1448	14569	muscle_meta28.tsv.gz	本课题 v5	高	斯托弗合并，未校正纤维组成	本课题由 28 个 GEO 系列合并计算；各系列说明中均无附加限制（2026-10-31 核实）；派生统计量
+twinsuk_adipose	Adipose - Subcutaneous	皮下脂肪（TwinsUK）	英国女性双胞胎	856	15043	twinsuk_adipose.tsv.gz	Glass et al. 2013 Genome Biol	低	脂肪各基准彼此不一致（与 METSIM ρ 0.00）	CC BY 2.0（Glass 2013 原文许可；补充数据未单独声明，按同一许可注明出处）；派生统计量
+metsim_adipose	Adipose - Subcutaneous	皮下脂肪（METSIM）	芬兰男性	770	14560	metsim_adipose.tsv.gz	GEO GSE70353	低	脂肪各基准彼此不一致	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+adipose_GSE95674	Adipose - Subcutaneous	皮下脂肪（非裔美国人）	非糖尿病非裔美国人	256	25937	adipose_GSE95674.tsv.gz	GEO GSE95674	低	脂肪各基准彼此不一致	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+twinsuk_skin	Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg)	皮肤（TwinsUK，腹部）	英国女性双胞胎	856	15026	twinsuk_skin.tsv.gz	Glass et al. 2013 Genome Biol	低	与表皮基准不一致（ρ −0.04）	CC BY 2.0（Glass 2013 原文许可；补充数据未单独声明，按同一许可注明出处）；派生统计量
+skin_EMTAB8995	Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg)	表皮（健康人）	健康成人	121	17435	skin_EMTAB8995.tsv.gz	ArrayExpress E-MTAB-8995	低	只有表皮；与 TwinsUK 不一致	EMBL-EBI：不附加使用与再分发限制，要求注明出处；该研究未声明额外许可（2026-10-31 核实）；派生统计量
+lung_GSE71181	Lung	肺（肺腺癌手术的非受累肺）	吸烟的手术患者	284	15569	lung_GSE71181.tsv.gz	GEO GSE71181	中	人群为手术病人，几乎全吸烟	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+breast_GSE164641	Breast - Mammary Tissue	乳腺（健康女性）	美国健康女性	187	16131	breast_GSE164641.tsv.gz	GEO GSE164641	高	与 GSE205725 一致（ρ 0.64）	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+breast_GSE205725	Breast - Mammary Tissue	乳腺（正常组织）	美国健康女性	190	16260	breast_GSE205725.tsv.gz	GEO GSE205725	高	与 GSE164641 一致	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+colon_GSE193677	Colon - Transverse;Colon - Sigmoid	结肠（肠镜对照活检）	肠镜检查的非炎症性肠病对照	236	15783	colon_GSE193677.tsv.gz	GEO GSE193677	中	与 GSE161023 一致性低	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+colon_GSE161023	Colon - Transverse;Colon - Sigmoid	结肠（正常黏膜，无结直肠癌）	因症肠镜就诊者	137	14572	colon_GSE161023.tsv.gz	GEO GSE161023	中	与 GSE193677 一致性低	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处
+ileum_GSE193677	Small Intestine - Terminal Ileum	回肠（肠镜对照活检）	肠镜检查的非炎症性肠病对照	121	16077	ileum_GSE193677.tsv.gz	GEO GSE193677	中	单一基准	GEO：NCBI 不限制使用与分发；该系列说明中无附加限制（2026-10-31 核实）；派生统计量，注明出处

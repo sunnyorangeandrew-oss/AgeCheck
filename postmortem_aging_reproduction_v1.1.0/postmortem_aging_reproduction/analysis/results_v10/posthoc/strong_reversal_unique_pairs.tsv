@@ -1,0 +1,131 @@
+benchmark	tissue	gene	n_rec	sign_consistent	support
+peters_blood	Whole Blood	ADPRM	2	True	True
+peters_blood	Whole Blood	BTBD11	2	True	True
+peters_blood	Whole Blood	C11orf1	2	True	True
+peters_blood	Whole Blood	CD8B	2	True	True
+peters_blood	Whole Blood	KIF5C	1	True	True
+peters_blood	Whole Blood	LDHB	1	True	True
+peters_blood	Whole Blood	NLGN2	2	True	True
+peters_blood	Whole Blood	PNPLA7	1	True	True
+peters_blood	Whole Blood	PRRT1	1	True	True
+peters_blood	Whole Blood	RPL22	2	True	True
+peters_blood	Whole Blood	RPL5	2	True	True
+peters_blood	Whole Blood	RPS23	2	True	True
+peters_blood	Whole Blood	RPSA	1	True	True
+peters_blood	Whole Blood	TMEM25	1	True	True
+peters_blood	Whole Blood	TNFRSF25	1	True	True
+blood_GSE53195	Whole Blood	LDHB	1	True	True
+blood_GSE53195	Whole Blood	RPL22	2	True	True
+blood_GSE53195	Whole Blood	RPL5	2	True	True
+blood_GSE53195	Whole Blood	RPS23	2	True	True
+blood_GSE53195	Whole Blood	RPSA	1	True	True
+blood_GSE58137	Whole Blood	BTBD11	2	True	True
+blood_GSE58137	Whole Blood	C11orf1	2	True	True
+blood_GSE58137	Whole Blood	CD8B	2	True	True
+blood_GSE58137	Whole Blood	HID1	1	True	True
+blood_GSE58137	Whole Blood	KIF5C	1	True	False
+blood_GSE58137	Whole Blood	LDHB	1	True	True
+blood_GSE58137	Whole Blood	NLGN2	2	True	True
+blood_GSE58137	Whole Blood	PNPLA7	1	True	True
+blood_GSE58137	Whole Blood	PRRT1	1	True	True
+blood_GSE58137	Whole Blood	RPL22	2	True	True
+blood_GSE58137	Whole Blood	RPL5	2	True	True
+blood_GSE58137	Whole Blood	RPS23	2	True	True
+blood_GSE58137	Whole Blood	RPSA	1	True	False
+blood_GSE58137	Whole Blood	TMEM25	1	True	False
+blood_GSE58137	Whole Blood	TNFRSF25	1	True	True
+mono_GSE56045	Whole Blood	ADPRM	2	True	True
+mono_GSE56045	Whole Blood	C11orf1	2	True	True
+mono_GSE56045	Whole Blood	CD8B	2	True	True
+mono_GSE56045	Whole Blood	HID1	1	True	False
+mono_GSE56045	Whole Blood	KIF5C	1	True	False
+mono_GSE56045	Whole Blood	LDHB	1	True	True
+mono_GSE56045	Whole Blood	NLGN2	2	True	True
+mono_GSE56045	Whole Blood	NSUN5P1	1	True	True
+mono_GSE56045	Whole Blood	PNPLA7	1	True	False
+mono_GSE56045	Whole Blood	PRRT1	1	True	True
+mono_GSE56045	Whole Blood	RPL22	2	True	False
+mono_GSE56045	Whole Blood	RPL5	2	True	True
+mono_GSE56045	Whole Blood	RPS23	2	True	False
+mono_GSE56045	Whole Blood	RPSA	1	True	True
+mono_GSE56045	Whole Blood	TMEM25	1	True	False
+muscle_meta28	Muscle - Skeletal	ACTR2	3	True	True
+muscle_meta28	Muscle - Skeletal	AGFG1	3	True	True
+muscle_meta28	Muscle - Skeletal	AKAP8	1	True	True
+muscle_meta28	Muscle - Skeletal	CAMSAP1	1	True	True
+muscle_meta28	Muscle - Skeletal	CCDC47	1	True	True
+muscle_meta28	Muscle - Skeletal	CELF1	3	True	True
+muscle_meta28	Muscle - Skeletal	CHD8	4	True	True
+muscle_meta28	Muscle - Skeletal	CHD9	3	True	True
+muscle_meta28	Muscle - Skeletal	CLCN7	1	True	True
+muscle_meta28	Muscle - Skeletal	CLOCK	3	True	False
+muscle_meta28	Muscle - Skeletal	CLTC	3	True	True
+muscle_meta28	Muscle - Skeletal	DAG1	1	True	True
+muscle_meta28	Muscle - Skeletal	DHX38	3	True	True
+muscle_meta28	Muscle - Skeletal	DPF2	1	True	True
+muscle_meta28	Muscle - Skeletal	DYNC1LI2	2	True	True
+muscle_meta28	Muscle - Skeletal	ELAVL1	3	True	True
+muscle_meta28	Muscle - Skeletal	EP300	1	True	True
+muscle_meta28	Muscle - Skeletal	EZR	1	True	False
+muscle_meta28	Muscle - Skeletal	GAPVD1	2	True	True
+muscle_meta28	Muscle - Skeletal	GIGYF2	3	True	True
+muscle_meta28	Muscle - Skeletal	GPAT4	1	True	True
+muscle_meta28	Muscle - Skeletal	HNRNPUL2	4	True	True
+muscle_meta28	Muscle - Skeletal	HUWE1	2	True	True
+muscle_meta28	Muscle - Skeletal	INTS7	2	True	True
+muscle_meta28	Muscle - Skeletal	INTS9	2	True	True
+muscle_meta28	Muscle - Skeletal	ITGB1	2	True	True
+muscle_meta28	Muscle - Skeletal	KMT2C	1	True	True
+muscle_meta28	Muscle - Skeletal	LRRC20	1	True	False
+muscle_meta28	Muscle - Skeletal	MKLN1	1	True	True
+muscle_meta28	Muscle - Skeletal	MTA2	1	True	True
+muscle_meta28	Muscle - Skeletal	NCOR1	3	True	True
+muscle_meta28	Muscle - Skeletal	NOM1	3	True	True
+muscle_meta28	Muscle - Skeletal	NRDE2	2	True	True
+muscle_meta28	Muscle - Skeletal	NSUN2	2	True	True
+muscle_meta28	Muscle - Skeletal	NUP188	4	True	True
+muscle_meta28	Muscle - Skeletal	NUP214	3	True	True
+muscle_meta28	Muscle - Skeletal	PAK2	4	True	True
+muscle_meta28	Muscle - Skeletal	PAXIP1	1	True	True
+muscle_meta28	Muscle - Skeletal	PBRM1	3	True	True
+muscle_meta28	Muscle - Skeletal	PRKAB1	1	True	True
+muscle_meta28	Muscle - Skeletal	PTPN14	1	True	True
+muscle_meta28	Muscle - Skeletal	PTPRJ	1	True	True
+muscle_meta28	Muscle - Skeletal	RAB3GAP1	3	True	True
+muscle_meta28	Muscle - Skeletal	RAB8B	1	True	True
+muscle_meta28	Muscle - Skeletal	RPRD1B	1	True	True
+muscle_meta28	Muscle - Skeletal	SAMHD1	1	True	True
+muscle_meta28	Muscle - Skeletal	SHC1	2	True	True
+muscle_meta28	Muscle - Skeletal	SMAD4	1	True	True
+muscle_meta28	Muscle - Skeletal	SMARCB1	2	True	True
+muscle_meta28	Muscle - Skeletal	SMARCE1	1	True	True
+muscle_meta28	Muscle - Skeletal	SMC3	4	True	True
+muscle_meta28	Muscle - Skeletal	SP3	1	True	True
+muscle_meta28	Muscle - Skeletal	SPEN	1	True	True
+muscle_meta28	Muscle - Skeletal	SSH2	1	True	True
+muscle_meta28	Muscle - Skeletal	STARD3	1	True	True
+muscle_meta28	Muscle - Skeletal	TGFBR1	3	True	True
+muscle_meta28	Muscle - Skeletal	THUMPD1	1	True	True
+muscle_meta28	Muscle - Skeletal	TIMELESS	2	True	True
+muscle_meta28	Muscle - Skeletal	TM9SF3	1	True	True
+muscle_meta28	Muscle - Skeletal	TMEM43	1	True	True
+muscle_meta28	Muscle - Skeletal	TRIP12	3	True	True
+muscle_meta28	Muscle - Skeletal	TTI1	3	True	True
+muscle_meta28	Muscle - Skeletal	VPS26A	4	True	True
+muscle_meta28	Muscle - Skeletal	WDR35	3	True	True
+muscle_meta28	Muscle - Skeletal	XRN1	1	True	True
+muscle_meta28	Muscle - Skeletal	YIPF6	1	True	False
+muscle_meta28	Muscle - Skeletal	ZBTB24	3	True	True
+muscle_meta28	Muscle - Skeletal	ZC3H4	3	True	True
+muscle_meta28	Muscle - Skeletal	ZNF384	2	True	True
+muscle_meta28	Muscle - Skeletal	ZNF746	2	True	True
+colon_GSE193677	Colon - Transverse	ETS1	1	True	True
+colon_GSE193677	Colon - Transverse	GRIA4	1	True	False
+colon_GSE193677	Colon - Transverse	KCNH8	1	True	True
+colon_GSE193677	Colon - Transverse	SERPINB9	2	True	True
+colon_GSE193677	Colon - Sigmoid	GLYR1	1	True	False
+colon_GSE193677	Colon - Sigmoid	IL1RAP	1	True	False
+colon_GSE161023	Colon - Transverse	ETS1	1	True	False
+colon_GSE161023	Colon - Transverse	KCNH8	1	True	False
+colon_GSE161023	Colon - Sigmoid	GLYR1	1	True	True
+colon_GSE161023	Colon - Sigmoid	IL1RAP	1	True	False

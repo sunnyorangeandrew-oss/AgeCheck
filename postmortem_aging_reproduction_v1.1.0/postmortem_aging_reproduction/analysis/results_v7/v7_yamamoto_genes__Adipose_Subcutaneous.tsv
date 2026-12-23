@@ -1,0 +1,2 @@
+tissue	n_pub_nonzero	n_pub_in_v10	same_sign_H1	same_sign_H3	n_reversed	frac_reversed	n_reversed_bench	p_bench_sides_H3	lo95	hi95	label	agree_bench_published
+Adipose - Subcutaneous	8977	7793	0.9355832157064032	0.8122674194790196	1038	0.13319645836006672	746	0.4597855227882037	0.4243192215902218	0.4956638637815643	相反（活体站在已发表一侧）	0.533142311365807

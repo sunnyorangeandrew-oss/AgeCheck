@@ -1,0 +1,72 @@
+pmid	pmcid	year	journal	title	category	basis	latent
+42926444	PMC13692093	2026	bioRxiv : the preprint server for biology	IsoGraph resolves coordinated transcript choice and gene abundance in the aging human brain.	无全文	PMC 只有摘要或全文不完整	否
+42856195	PMC13648394	2026	bioRxiv : the preprint server for biology	Inferring organ aging, hallmark of aging and senescence scores from blood and facial photographs.	无全文	PMC 只有摘要或全文不完整	否
+42771094	4932837	2026	Biogerontology	Tissue-specific aging clocks map structured aging-modulatory drug-score patterns across 49 human tissue and cell-line categories.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+42627788	PMC13496448	2026	PloS one	Integrated liver transcriptomic data reveal differences in aging-associated regulation between metabolic dysfunction-associated steatotic liver disease and normal liver aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+42501130	11405266	2026	Biogerontology	Transcriptomic landscape of human cardiac aging: identification of cardioselective age-associated genes and predictive modeling.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+42351978	PMC13295359	2026	Antioxidants (Basel, Switzerland)	Loss of NRF2 During Aging Contributes to Myocardial Functional Decline.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+42302735		2026	American journal of physiology. Heart and circulatory physiology	Cardiovascular LRP1 expression varies by anatomical site, with selective age- and sex-associated changes in human tissue datasets.	无全文	无 PMC 全文	否
+42182191	PMC13193008	2026	bioRxiv : the preprint server for biology	Single-nucleus profiling reveals age-associated remodeling opposed by parity in the postmenopausal human ovary.	处理了死亡方式	Hardy 作为组成模型协变量	否
+42073398	PMC13117419	2026	Life (Basel, Switzerland)	FURIN Stimulates NOTCH2 and NOTCH3 Pathways, Leading to Return of Function in Aged Cells.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+42039499	PMC13105067	2026	bioRxiv : the preprint server for biology	Age-associated increases in inter-individual gene expression variability across human tissues.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+41766649	PMC12951074	2026	Briefings in bioinformatics	ORANGE: a machine learning approach for modeling tissue-specific aging from transcriptomic data.	处理了死亡方式	Hardy 1 级全部放入测试集（限定训练集）	否
+41689119	PMC13005338	2026	Journal of ovarian research	Single-cell dissection of regulated cell death dynamics in ovarian aging.	提及但未处理	只在局限中提到有 Hardy 元数据	否
+41675693	PMC12889165	2026	Bioinformatics advances	Age effect explorer: a Shiny application to browse and visualize tissue-specific age-related gene expression changes.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	是
+41013779	PMC12465313	2025	Genome medicine	Personalized transcriptional network analysis links age-related loss of gene coordination to individual biological aging.	处理了死亡方式	按 Hardy 分健康 / 不健康两组分层	是
+40869127	PMC12386806	2025	International journal of molecular sciences	Fibroblast Activation Protein (FAP) as a Serum Biomarker for Fibrotic Ovarian Aging: A Clinical Validation Study Based on Translational Transcriptomic Targets.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+40864643		2025	Annals of the New York Academy of Sciences	Elucidating causal relationships between circulating inflammatory factors and aging traits: Transcriptomics and Mendelian randomization analyses.	无全文	无 PMC 全文	否
+40725470	PMC12294711	2025	Genes	Molecular Network Analysis and Effector Gene Prioritization of Endurance-Training-Influenced Modulation of Cardiac Aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+40669282		2025	Computers in biology and medicine	A computational approach to study age-related modifications of the genes involved in Parkinson's disease.	无全文	无 PMC 全文	否
+40634311	PMC12241614	2025	npj aging	Aging-associated alterations in gene regulatory networks associate with risk, prognosis and response to therapy in lung adenocarcinoma.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+40570058	PMC12225981	2025	PLoS genetics	Transposable element expression is associated with sex chromosome number in humans.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	是
+40457411	PMC12131351	2025	Genome medicine	The molecular impact of cigarette smoking resembles aging across tissues.	处理了死亡方式	Hardy 作为协变量	是
+40365571	PMC12068184	2025	Aging and cancer	Inflammation Promotes Aging-Associated Oncogenesis in the Lung.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+40295347	PMC12397481	2025	GeroScience	Global and tissue-specific transcriptomic dysregulation in human aging: Pathways and predictive biomarkers.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+40248357	PMC12005899	2025	Bioinformatics advances	HuTAge: a comprehensive human tissue- and cell-specific ageing signature atlas.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+40023001	PMC11915026	2025	Translational oncology	SPRY1 regulates macrophage M1 polarization in skin aging and melanoma prognosis.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+39849236	PMC11871189	2025	Journal of assisted reproduction and genetics	Twelve-hour ultradian rhythmic reprogramming of gene expression in the human ovary during aging.	处理了死亡方式	分析中考虑死因与缺血时间	否
+39713269	PMC11659761	2024	Frontiers in aging neuroscience	An integrated transcriptomic analysis of brain aging and strategies for healthy aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+39700109	PMC11658612	2024	PloS one	Effect of age and sex differences on the abundances of neuronal, glial, and endothelial cells in non-diseased brain tissue.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+39572772	PMC11582707	2024	Scientific reports	CFTR expression decreases with age in several airway cell types.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+39504716	PMC11583999	2024	Biochemical and biophysical research communications	Reduced expressions of TCA cycle genes during aging in humans and mice.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+38792614	PMC11121957	2024	Life (Basel, Switzerland)	Matrisome Transcriptome Dynamics during Tissue Aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+38604248	PMC11042951	2024	Aging	Evidence of a pan-tissue decline in stemness during human aging.	处理了死亡方式	Hardy 作为协变量	否
+38546191	PMC10977969	2024	eLife	voyAGEr, a free web interface for the analysis of age-related gene expression alterations in human tissues.	处理了死亡方式	Hardy（DTHHRDY）在校正变量中	否
+38062989	PMC10861210	2024	Aging cell	Transcriptome-wide analysis reveals GYG2 as a mitochondria-related aging biomarker in human subcutaneous adipose tissue.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+37884865	PMC10604446	2023	BMC genomics	Transcriptomic analysis reveals a tissue-specific loss of identity during ageing and cancer.	处理了死亡方式	Hardy 作为协变量	否
+37500975	8127332	2023	Reproductive sciences (Thousand Oaks, Calif.)	Unraveling the Clinical Relevance of Ferroptosis-Related Genes in Human Ovarian Aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+37284017	PMC10239962	2023	Frontiers in aging neuroscience	Molecular differences in brain regional vulnerability to aging between males and females.	处理了死亡方式	DTHHRDY 作为协变量	否
+37239116	PMC10216224	2023	Biomedicines	The Transcriptomic Landscape of Age-Induced Changes in Human Visceral Fat and the Predicted Omentum-Liver Connectome in Males.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+37154702	PMC10196670	2023	Bioinformatics (Oxford, England)	GTExVisualizer: a web platform for supporting ageing studies.	无全文	PMC 只有摘要或全文不完整	否
+36730411		2023	Science (New York, N.Y.)	Sex-dimorphic and age-dependent organization of 24-hour gene expression rhythms in humans.	无全文	无 PMC 全文	否
+36685472	PMC9847338	2023	Heliyon	Biological sex and age-related differences shape the antiviral response to SARS-CoV-2 infection.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+36209092	PMC9547407	2022	Immunity & ageing : I & A	Composition of the infiltrating immune cells in the brain of healthy individuals: effect of aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+35909541	PMC9329525	2022	Frontiers in endocrinology	Transcriptome Analysis Reveals the Mechanism of Natural Ovarian Ageing.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+35847024	PMC9277350	2022	Frontiers in pharmacology	A Computational Framework to Characterize the Cancer Drug Induced Effect on Aging Using Transcriptomic Data.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+35694164	PMC9174607	2022	Frontiers in nutrition	Transcriptomic Characteristics Associated With Aging in the Thyroid Gland.	排除	全文核查：主数据非 GTEx（只批评既往 GTEx 分析未校正 Hardy）	否
+34758883	PMC8579638	2021	Cell & bioscience	Down-regulation of EPB41L4A-AS1 mediated the brain aging and neurodegenerative diseases via damaging synthesis of NAD+ and ATP.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+34741638	PMC8571664	2022	Journal of molecular medicine (Berlin, Germany)	Aging whole blood transcriptome reveals candidate genes for SARS-CoV-2-related vascular and immune alterations.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+34346557	PMC8441316	2021	Aging cell	Youthful and age-related matreotypes predict drugs promoting longevity.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+34275915		2021	Restorative neurology and neuroscience	Transcriptome analysis of human dorsal striatum implicates attenuated canonical WNT signaling in neuroinflammation and in age-related impairment of striatal neurogenesis and synaptic plasticity.	无全文	无 PMC 全文	否
+34254996	PMC8344678	2021	Briefings in bioinformatics	ADEIP: an integrated platform of age-dependent expression and immune profiles across human tissues.	无全文	PMC 只有摘要或全文不完整	否
+34230210	PMC8432948	2021	Science signaling	Kynurenic acid may underlie sex-specific immune responses to COVID-19.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+34018656	PMC8208793	2021	Aging cell	Age-related telomere attrition causes aberrant gene expression in sub-telomeric regions.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+33532126	PMC7801268	2021	Aging and disease	Prediction of SARS-CoV Interaction with Host Proteins during Lung Aging Reveals a Potential Role for TRIB3 in COVID-19.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+33163005	PMC7581732	2020	Frontiers in immunology	The Neat Dance of COVID-19: NEAT1, DANCR, and Co-Modulated Cholinergic RNAs Link to Inflammation.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+33101366	PMC7546819	2020	Frontiers in genetics	Improved Human Age Prediction by Using Gene Expression Profiles From Multiple Tissues.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+33073064	PMC7546186	2020	JACC. Basic to translational science	Cardiorenal Tissues Express SARS-CoV-2 Entry Genes and Basigin (BSG/CD147) Increases With Age in Endothelial Cells.	处理了死亡方式	ComBat-seq 以 Hardy 为批次	否
+32751741	PMC7459734	2020	Diagnostics (Basel, Switzerland)	COVID-19-Related Coagulopathy-Is Transferrin a Missing Link?	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+32750074	PMC7402472	2020	PloS one	RNAAgeCalc: A multi-tissue transcriptional age calculator.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+32558150	PMC7323071	2020	Aging cell	Individual variation of the SARS-CoV-2 receptor ACE2 gene expression and regulation.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+32077223	PMC7059150	2020	Aging cell	"Transcriptome analysis reveals the difference between ""healthy"" and ""common"" aging and their connection with age-related diseases."	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+31706952	PMC6961210	2020	Mechanisms of ageing and development	Ageing-associated changes in the expression of lncRNAs in human tissues reflect a transcriptional modulation in ageing pathways.	处理了死亡方式	只用 Hardy 0（呼吸机）	否
+31637571	PMC7031474	2020	GeroScience	Human geroprotector discovery by targeting the converging subnetworks of aging and age-related diseases.	无全文	PMC 只有摘要或全文不完整	否
+31560156	PMC6826163	2019	Aging cell	A human tissue-specific transcriptomic analysis reveals a complex relationship between aging, cancer, and cellular senescence.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+30784661	PMC6390171	2019	Kidney international	Uncovering genetic mechanisms of kidney aging through transcriptomics, genomics, and epigenomics.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	是
+30155276	PMC6102484	2018	Cell death discovery	An analysis of aging-related genes derived from the Genotype-Tissue Expression project (GTEx).	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+30021930	PMC6075446	2018	Aging	Signatures of photo-aging and intrinsic aging in skin were revealed by transcriptome network analysis.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+29652618	PMC5952342	2018	Thyroid : official journal of the American Thyroid Association	Transcriptome Network Analysis Reveals Aging-Related Mitochondrial and Proteasomal Dysfunction and Immune Activation in Human Thyroid.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+29416677	PMC5787419	2018	Oncotarget	Identification of human age-associated gene co-expressions in functional modules using liquid association.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+29203886	PMC5715102	2017	Scientific reports	Transcriptomic profiling of the human brain reveals that altered synaptic gene expression is associated with chronological aging.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否
+27536236	PMC4971101	2016	Frontiers in aging neuroscience	Aging Shapes the Population-Mean and -Dispersion of Gene Expression in Human Brains.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	是
+26477495	PMC4609956	2015	Scientific reports	Synchronized age-related gene expression changes across multiple tissues in human and the link to complex diseases.	未提及	全文中无涉及 GTEx 死亡方式的句子（匹配到的句子均与 GTEx 死亡方式无关或无匹配）	否

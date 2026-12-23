@@ -1,0 +1,2 @@
+tissue	n_pub_nonzero	n_pub_in_v10	same_sign_H1	same_sign_H3	n_reversed	frac_reversed	n_reversed_bench	p_bench_sides_H3	lo95	hi95	label	agree_bench_published
+Whole Blood	11683	9794	0.9738615478864611	0.6657137022666939	3036	0.3099857055340004	2123	0.7008949599623174	0.6810697985422455	0.7199944163939594	支持（活体站在校正后一侧）	0.4440831330411424

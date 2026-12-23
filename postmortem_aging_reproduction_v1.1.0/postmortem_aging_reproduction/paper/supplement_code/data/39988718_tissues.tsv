@@ -1,0 +1,19 @@
+code	tissue	donors
+T01	Adrenal Gland	295
+T02	Breast - Mammary Tissue	514
+T03	Liver	261
+T04	Lung	603
+T05	Muscle - Skeletal	808
+T06	Nerve - Tibial	660
+T07	Ovary	191
+T08	Pancreas	361
+T09	Pituitary	312
+T10	Prostate	282
+T11	Minor Salivary Gland	181
+T12	Small Intestine - Terminal Ileum	207
+T13	Spleen	276
+T14	Stomach	406
+T15	Testis	414
+T16	Thyroid	683
+T17	Uterus	152
+T18	Vagina	168

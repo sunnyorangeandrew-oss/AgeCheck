@@ -1,0 +1,44 @@
+cohort	role	assay	n_units	n_main	n_clin	map_rate	read_ok	n_OXPHOS	fiber_markers	sex_check	age_range	n_old	n_young
+GSE117525	C_cont	array	187	126	61	1.0	True	80	10/9	F->女46/男0/未定0; M->女0/男141/未定0	18-96	0	0
+GSE48278	C_cont	array	57	57	0	1.0	True	76	10/10	F->女28/男1/未定0; M->女1/男27/未定0	22-66	0	0
+GSE83352	C_cont	array	42	42	0	1.0	True	60	9/8	Female->女23/男0/未定0; Male->女0/男19/未定0	28-65	0	0
+GSE47874	C_cont	array	52	52	0	1.0	True	76	10/10		17-62	0	0
+GSE71614	C_cont	array	27	27	0	1.0	True	72	9/7	female->女11/男0/未定0; male->女0/男16/未定0	19-52	0	0
+GSE72462	C_cont	array	18	18	0	1.0	True	81	10/10	female->女12/男0/未定0; male->女0/男6/未定0	24-64	0	0
+GSE40645	C_cont	array	29	29	0	1.0	True	51	10/9	female->女0/男0/未定14; male->女0/男0/未定15	35-89	0	0
+GSE59880	C_cont	array	30	30	0	1.0	True	77	10/10		19-77	0	0
+GSE136344	C_cont	array	30	23	7	1.0	True	78	10/10		18-75	0	0
+GSE303107	C_cont	rnaseq	58	58	0	1.0	True	98	10/9		19-80	0	0
+GSE144304	C_cont	rnaseq	80	56	24	1.0	True	103	10/9	Female->女39/男0/未定0; Male->女0/男41/未定0	20-90	0	0
+GSE167186	C_cont	rnaseq	76	48	28	1.0	True	99	10/10		18-92	0	0
+GSE9676	C_bin	array	60	60	0	1.0	True	71	10/10	older female->女16/男0/未定0; older male->女0/男16/未定0; young female->女14/男0/未定0; young male->女0/男14/未定0		32	28
+GSE159217	C_bin	rnaseq	38	38	0	1.0	True	103	10/9			18	20
+GSE175495	C_bin	rnaseq	24	24	0	1.0	True	85	10/10			12	12
+GSE97084	C_bin	rnaseq	51	51	0	0.981	True	97	10/10			23	28
+GSE113165	C_bin	rnaseq	28	28	0	1.0	True	100	10/9	Female->女15/男0/未定0; Male->女0/男13/未定0		19	9
+GSE157585	C_bin	rnaseq	86	86	0	1.0	True	97	10/10			65	21
+GSE9103	C_bin	array	40	40	0	1.0	True	77	10/10			20	20
+GSE98613	C_bin	array	19	19	0	1.0	True	80	10/10	Female->女4/男2/未定0; Male->女2/男11/未定0		15	4
+GSE87105	C_bin	array	11	11	0	1.0	True	79	10/10			6	5
+GSE28392	FIB	array	15	15	0	1.0	True	77	10/10			6	9
+GSE235781	FIB	rnaseq	65	65	0	1.0	True	104	10/9			0	0
+GSE200398	VAL	rnaseq	24	24	0	1.0	True	92	10/9		24-54	0	0
+GSE4667	B	array	35	35	0	1.0	True	71	10/10			20	15
+GSE310878	B	rnaseq	225	225	0	1.0	True	95	10/9	female->女72/男0/未定0; male->女1/男152/未定0		0	0
+GSE271607	B	rnaseq	20	20	0	1.0	True	108	10/10		25-38	0	0
+GSE310858	B	rnaseq	24	24	0	1.0	True	111	10/10		24-40	0	0
+GSE5086	B	array	62	62	0	1.0	True	77	10/10	Female->女25/男0/未定0; Male->女0/男37/未定0	24-83	0	0
+GSE38718	B	array	22	22	0	1.0	True	77	10/10	Female->女11/男0/未定0; Male->女1/男10/未定0		8	14
+GSE242202	S6	rnaseq	59	0	59	1.0	True	116	10/10	female->女35/男0/未定0; male->女0/男24/未定0	26-83	0	0
+GSE25941	S9	array	36	36	0	1.0	True	77	10/10	Female->女19/男0/未定0; Male->女1/男16/未定0		21	15
+GSE95675	D	array	255	255	0	1.0	True	78	10/10	--->女1/男3/未定0; F->女115/男0/未定0; M->女1/男135/未定0	18-61	0	0
+GSE47881	D	array	45	45	0	1.0	True	76	10/10		20-75	0	0
+GSE28422	D	array	27	27	0	1.0	True	77	10/10			12	15
+GSE8479	D	array	51	51	0	1.0	True	76	10/10		18-84	25	26
+GSE164471	D	rnaseq	53	53	0	1.0	True	95	10/10		22-83	0	0
+GTEx	D	rnaseq	803	803	0	1.0	True	97	10/10		25-75	0	0
+GSE18732	D	array	118	60	0	1.0	True	73	10/8	0->女35/男1/未定0; 1->女0/男82/未定0	23-77	0	0
+GSE25462	D	array	50	40	0	1.0	True	76	10/10	female->女27/男1/未定0; male->女0/男22/未定0	21-67	0	0
+GSE19420	D	array	34	12	0	1.0	True	76	10/10		48-68	0	0
+GSE117339	D	array	156	156	0	1.0	True	80	10/10		21-40	0	0
+GSE202295	D	rnaseq	38	17	0	1.0	True	100	10/9		46-68	0	0

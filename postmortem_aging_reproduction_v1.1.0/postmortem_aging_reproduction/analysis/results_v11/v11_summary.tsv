@@ -1,0 +1,23 @@
+tissue	benchmark	D	lo	hi	lo_raw	hi_raw	half_median	half_pos	half_nan	placebo_median	placebo_hi	n_nan	stable	other
+Adipose - Subcutaneous	twinsuk_adipose	0.77	-5.51	6.67	-6.55	5.63	2.45	0.73	2	-1.65	13.37	0	53.27	52.50
+Adipose - Subcutaneous	metsim_adipose	-4.85	-10.91	1.67	-10.83	1.76	0.29	0.54	2	-0.78	13.21	0	51.44	56.29
+Adipose - Subcutaneous	adipose_GSE95674	-1.10	-10.01	8.57	-13.47	5.11	0.70	0.58	2	-0.53	16.98	0	60.86	61.96
+Breast - Mammary Tissue	breast_GSE164641	28.85	17.59	37.75	9.76	29.91	22.47	1.00	79	-2.66	23.56	0	83.90	55.05
+Breast - Mammary Tissue	breast_GSE205725	38.29	23.95	47.15	18.30	41.50	30.17	1.00	80	-2.82	35.01	0	80.04	41.75
+Colon - Sigmoid	colon_GSE193677	1.29	-4.62	7.68	-3.22	9.08	3.15	0.74	113	1.02	11.77	0	44.93	43.63
+Colon - Sigmoid	colon_GSE161023	5.48	-1.71	12.20	0.59	14.50	6.77	0.86	116	2.29	15.64	0	50.81	45.33
+Colon - Transverse	colon_GSE193677	6.40	-1.62	13.69	-2.21	13.10	8.69	0.88	46	-1.80	13.67	0	52.89	46.49
+Colon - Transverse	colon_GSE161023	4.79	-6.08	14.04	-10.19	9.93	-1.08	0.47	52	-0.67	17.73	0	49.40	44.61
+Lung	lung_GSE71181	6.70	-1.83	13.87	-5.00	10.70	7.31	0.87	20	-0.22	13.27	0	79.75	73.05
+Muscle - Skeletal	muscle_meta28	23.17	14.07	32.25	11.99	30.17	14.58	1.00	0	5.89	30.94	0	88.99	65.82
+Skin - Not Sun Exposed (Suprapubic)	twinsuk_skin	13.51	5.21	20.35	0.19	15.33	10.40	0.97	109	-0.65	22.43	0	80.27	66.75
+Skin - Not Sun Exposed (Suprapubic)	skin_EMTAB8995	16.81	-1.17	31.30	-3.49	28.98	8.37	0.66	96	0.60	24.02	0	72.83	56.02
+Skin - Sun Exposed (Lower leg)	twinsuk_skin	-5.52	-15.46	4.43	-11.22	8.67	-2.38	0.37	7	3.35	23.41	0	58.06	63.58
+Skin - Sun Exposed (Lower leg)	skin_EMTAB8995	21.02	11.96	30.14	10.26	28.44	15.02	0.99	5	3.35	26.29	0	77.02	55.99
+Small Intestine - Terminal Ileum	ileum_GSE193677	26.84	8.37	42.27	-1.42	32.48	11.57	0.89	165	1.82	20.63	21	85.20	58.37
+Whole Blood	peters_blood	30.20	17.58	40.72	13.18	36.32	28.03	1.00	13	2.84	27.73	0	62.54	32.33
+Whole Blood	blood_GSE53195	32.98	18.82	44.75	11.11	37.04	24.99	1.00	44	5.33	31.08	0	64.15	31.17
+Whole Blood	blood_GSE58137	6.72	-1.67	13.42	-3.35	11.73	5.97	0.91	13	0.56	16.49	0	57.20	50.49
+Whole Blood	mono_GSE56045	13.28	0.98	23.94	-3.23	19.73	12.53	0.96	14	-4.79	18.22	0	57.90	44.61
+Whole Blood	pbmc_GSE65907	-0.75	-12.49	7.95	-14.63	5.81	-9.58	0.16	14	-1.15	18.26	0	41.64	42.40
+ALL (mean of tissues)	all	13.69	10.41	16.65	7.35	13.60	8.99	1.00	0	0.79	6.60	0		

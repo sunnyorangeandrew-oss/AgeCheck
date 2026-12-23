@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgeCheck User Guide</title>
+<style>
+/* Layout: fixed contents column on the left, single text column on the right; in print / PDF the contents column is hidden and each chapter starts a new page */
+:root { --paper:#ffffff; --ink:#1b2422; --muted:#5a6662; --rule:#d7dedb; --accent:#0f6a6e; --soft:#eef4f3; --warn:#9b5a14; --warnbg:#fbf2e4; --code:#f1f4f3;
+  --sans:"Segoe UI",Calibri,"Helvetica Neue",Arial,system-ui,sans-serif; --mono:"Cascadia Mono",Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root { --paper:#121816; --ink:#e2e9e6; --muted:#9aa7a2; --rule:#2d3936; --accent:#5cbfc1; --soft:#17302f; --warn:#e3a35a; --warnbg:#3a2a17; --code:#1f2927; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.7; }
+.shell { max-width:1220px; margin:0 auto; display:grid; grid-template-columns:250px minmax(0,1fr); gap:48px; padding:36px 20px 90px; }
+nav { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow-y:auto; font-size:14.5px; line-height:1.55; }
+nav b { display:block; font-size:12.5px; letter-spacing:.1em; color:var(--muted); margin:14px 0 6px; font-weight:600; text-transform:uppercase; }
+nav a { display:block; color:var(--ink); text-decoration:none; padding:2px 0; }
+nav a:hover { color:var(--accent); }
+main { min-width:0; max-width:46em; }
+h1 { font-size:34px; line-height:1.25; margin:8px 0 6px; }
+h2 { font-size:26px; margin:56px 0 12px; padding-top:8px; border-top:1px solid var(--rule); scroll-margin-top:12px; }
+h3 { font-size:20px; margin:30px 0 8px; scroll-margin-top:12px; }
+h4 { font-size:17px; margin:22px 0 6px; }
+p { margin:0 0 12px; }
+.part { font-size:13px; letter-spacing:.14em; color:var(--accent); font-weight:700; margin-top:60px; text-transform:uppercase; }
+.muted { color:var(--muted); }
+code, .path { font-family:var(--mono); font-size:14.5px; background:var(--code); border-radius:4px; padding:1px 5px; word-break:break-all; }
+.ui { font-weight:700; }
+pre { font-family:var(--mono); font-size:14px; background:var(--code); border-radius:6px; padding:12px 14px; overflow-x:auto; line-height:1.6; }
+ol.steps { padding-left:1.6em; margin:10px 0 16px; }
+ol.steps > li { margin:6px 0; padding-left:4px; }
+.note { background:var(--soft); border-radius:6px; padding:10px 16px; margin:14px 0; }
+.warn { background:var(--warnbg); border-radius:6px; padding:10px 16px; margin:14px 0; }
+.note b:first-child, .warn b:first-child { margin-right:6px; }
+figure { margin:16px 0 24px; }
+figure img { display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:6px; }
+figure.tall img { max-height:900px; object-fit:cover; object-position:top; }
+figcaption { font-size:14px; color:var(--muted); margin-top:6px; }
+.tablewrap { overflow-x:auto; margin:10px 0 18px; }
+table { border-collapse:collapse; width:100%; font-size:15px; line-height:1.55; }
+th, td { text-align:left; vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--rule); }
+th { color:var(--muted); font-weight:600; font-size:13.5px; border-bottom:1.5px solid var(--ink); white-space:nowrap; }
+dl.def dt { font-weight:700; margin-top:10px; }
+dl.def dd { margin:2px 0 8px 1.4em; }
+.check li { list-style:"☐  "; }
+@media (max-width:900px) { .shell { grid-template-columns:minmax(0,1fr); gap:0; } nav { position:static; max-height:none; border-bottom:1px solid var(--rule); margin-bottom:12px; columns:2; } }
+@media print {
+  body { font-size:11pt; } .shell { display:block; padding:0; max-width:none; } nav { display:none; }
+  h2 { break-before:page; border-top:none; } .part { break-before:page; break-after:avoid; } .part + h2 { break-before:avoid; } h3, h4 { break-after:avoid; }
+  figure { break-inside:avoid; } figure img, figure.tall img { width:auto; max-width:100%; max-height:23cm; object-fit:contain; margin:0 auto; }
+  a { color:inherit; text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Contents">
+  <b>Getting started</b>
+  <a href="#c1">1  What AgeCheck does</a>
+  <a href="#c2">2  Installing, starting and closing</a>
+  <a href="#c3">3  A tour of the window</a>
+  <a href="#c4">4  Your first analysis in ten minutes</a>
+  <b>Analysis procedures</b>
+  <a href="#c5">5  Post-mortem tissue</a>
+  <a href="#c6">6  Living tissue</a>
+  <a href="#c7">7  Re-checking published lists</a>
+  <b>Built-in results</b>
+  <a href="#c8">8  Overview, Tissue, Gene, Compare</a>
+  <a href="#c9">9  Living benchmarks, Published findings, About &amp; export</a>
+  <b>Results and data</b>
+  <a href="#c10">10  Output files</a>
+  <a href="#c11">11  Preparing your own data</a>
+  <a href="#c12">12  How the numbers are computed</a>
+  <b>Appendices</b>
+  <a href="#ax-a">A  Sample files</a>
+  <a href="#ax-b">B  Command line</a>
+  <a href="#ax-c">C  Troubleshooting</a>
+  <a href="#ax-d">D  Glossary</a>
+  <a href="#ax-e">E  Citation and licences</a>
+</nav>
+
+<main>
+<p class="muted">AgeCheck 0.1 · User Guide · December 2026</p>
+<h1>AgeCheck User Guide</h1>
+<p>This guide covers everything AgeCheck can do. Chapters 1 to 4 get you started; read them in order and you will be running your own analyses in about half an hour. Chapters 5 to 12 are reference material, so look up the chapter you need when you need it.</p>
+
+<h3 id="conv">Conventions in this guide</h3>
+<ul>
+  <li><span class="ui">Bold</span> marks text you see on screen, such as the <span class="ui">Start</span> button.</li>
+  <li>“Menu › Analyze” means click <span class="ui">Analyze</span> in the menu bar at the top.</li>
+  <li><code>Monospace</code> marks file names, column names and anything you type.</li>
+  <li>Each analysis procedure (chapters 5 to 7) follows the same order: what it does, an example, what it produces, data requirements, steps, options, and how to read the results.</li>
+  <li>All examples use the <a href="#ax-a">sample files</a> that ship with AgeCheck, so you can follow along.</li>
+</ul>
+<div class="note"><b>Note</b>The interface is available in English and nine other languages. The HTML report and the run log that each analysis produces are currently written in Chinese. The tables and numbers in them are the same in every language, and this guide explains each part.</div>
+
+<p class="part">Part 1  Getting started</p>
+
+<h2 id="c1">1  What AgeCheck does</h2>
+<p>Most studies of how human tissues change with age use tissue from deceased donors, such as the GTEx project. Donors die in different ways. Some spend days on a ventilator in intensive care, others die suddenly. The dying process itself changes gene expression in the tissue.</p>
+<p>The trouble is that the manner of death is often linked to age. In GTEx, most young donors died on a ventilator, while most older donors died suddenly of natural causes. If an analysis ignores this, differences caused by the manner of death are counted as ageing. In our research, this was enough to reverse the direction of the ageing signal in blood.</p>
+<p>AgeCheck packages the analyses needed to check this into a free desktop program that needs no programming. It gives you a statistical reference for choosing a model and reporting it. It does three things:</p>
+<ul>
+  <li>checks whether manner of death and age are entangled in your data (we call this the audit);</li>
+  <li>shows results with and without adjustment for manner of death side by side, so you can see how much your conclusions depend on the model;</li>
+  <li>where the tissue has living data, tells you which set is closer to living tissue and makes a recommendation.</li>
+</ul>
+<p>The first two need no living data. For the third, AgeCheck has built-in living data for 10 GTEx tissues, and you can supply your own for other tissues.</p>
+
+<h3>When to use it</h3>
+<ul>
+  <li>You study ageing with GTEx or other post-mortem tissue and are unsure whether to adjust for manner of death.</li>
+  <li>You have a list of ageing genes, your own or from the literature, and want to know whether their directions hold after adjustment.</li>
+  <li>You have data from living people and want to use them to test approaches to post-mortem data.</li>
+</ul>
+
+<h3>What it does not do</h3>
+<ul>
+  <li>It does not evaluate any study. It reports how much the models differ on the same data and, where living data exist, which one is closer to them.</li>
+  <li>It does not insist that you adjust. In some tissues, such as lung, adjusting can remove real age signal along with the bias, and AgeCheck reports that too.</li>
+  <li>It does not upload any data, and it downloads public GTEx files only when you agree (chapter 7).</li>
+</ul>
+
+<h2 id="c2">2  Installing, starting and closing</h2>
+<h3>System requirements</h3>
+<ul>
+  <li>Windows 10 or 11, 64-bit.</li>
+  <li>At least 8 GB of memory; 16 GB is more comfortable for several hundred samples.</li>
+  <li>Microsoft Edge WebView2, which displays the program window. It is normally already part of Windows 10 and 11.</li>
+</ul>
+<p class="muted">On Linux and macOS, use the source version (see <a href="#ax-b">Appendix B</a>).</p>
+
+<h3>Installing</h3>
+<ol class="steps">
+  <li>Unzip <code>AgeCheck_Windows.zip</code> into any folder, for example <span class="path">D:\AgeCheck</span>.</li>
+  <li>That is all. There is no installer, and you do not need Python.</li>
+</ol>
+<p>The unzipped folder contains:</p>
+<div class="tablewrap"><table>
+  <tr><th>Item</th><th>Purpose</th></tr>
+  <tr><td><code>AgeCheck.exe</code></td><td>The program</td></tr>
+  <tr><td><code>体验数据</code></td><td>Sample files (see <a href="#ax-a">Appendix A</a>)</td></tr>
+  <tr><td><code>快速上手指南</code></td><td>A shorter illustrated introduction (Chinese)</td></tr>
+  <tr><td><code>AgeCheck_workspace</code></td><td>Created the first time you run the program; all results and settings are kept here</td></tr>
+  <tr><td><code>_internal</code></td><td>Files the program needs to run; please leave them alone</td></tr>
+</table></div>
+
+<h3>Starting and closing</h3>
+<ul>
+  <li>Double-click <code>AgeCheck.exe</code>. After a few seconds a window titled “AgeCheck 衰老信号体检” appears. Use the language menu at the top right to switch to English; AgeCheck remembers your choice.</li>
+  <li>Close the window to quit. Any analysis still running is interrupted; next time you open AgeCheck it is marked <span class="ui">Error</span>, and its log says it was interrupted when the program closed.</li>
+  <li>If WebView2 is missing, AgeCheck tells you so and opens the same interface in your web browser instead. In that case closing the browser does not quit AgeCheck; end it in Task Manager.</li>
+</ul>
+
+<h3>The workspace (where results are saved)</h3>
+<p>Everything AgeCheck stores goes into one folder, the workspace: copies of your input files, results, logs and your GTEx folder settings. By default it is <code>AgeCheck_workspace</code> next to the program. If something goes wrong, look at <code>agecheck.log</code> in that folder.</p>
+<p>To use another folder: on the Analyze page, open <span class="ui">Where results are saved</span> at the bottom, click <span class="ui">Choose folder…</span> (or paste a path), click <span class="ui">Save</span>, then close and reopen AgeCheck. With “Copy existing analyses there” ticked, earlier analyses are copied to the new place and the originals are kept. <span class="ui">Back to default</span> undoes the change.</p>
+<ul>
+  <li>If the program sits somewhere it cannot write (for example <code>C:\Program Files</code>, or you double-clicked it inside the zip without extracting), results go to <code>%LOCALAPPDATA%\AgeCheck\workspace</code> for now and the page tells you so. Extract the zip to your own folder first, or choose a location here.</li>
+  <li>If the chosen folder disappears later (an unplugged drive, say), AgeCheck falls back to the default and warns you instead of failing.</li>
+  <li>The chosen location is stored in <code>%APPDATA%\AgeCheck\workspace_location.txt</code> and applies only to the current user on this computer. To move to another computer, copy the whole program folder; results in the default location go with it.</li>
+</ul>
+
+<h2 id="c3">3  A tour of the window</h2>
+<figure><img src="images/en/b01_overview.jpg" alt="AgeCheck main window, Overview page"><figcaption>Figure 3-1  The main window. The menu bar is at the top; below it is the current page, here the Overview.</figcaption></figure>
+<p>The menu bar has three groups:</p>
+<div class="tablewrap"><table>
+  <tr><th>Group</th><th>Menu</th><th>What it shows</th><th>See</th></tr>
+  <tr><td rowspan="4">Browse</td><td class="ui">Overview</td><td>Summary of the check for all 54 GTEx tissues</td><td><a href="#c8-1">8.1</a></td></tr>
+  <tr><td class="ui">Tissue</td><td>Detailed results for one tissue</td><td><a href="#c8-2">8.2</a></td></tr>
+  <tr><td class="ui">Gene</td><td>One gene’s age effect across tissues</td><td><a href="#c8-3">8.3</a></td></tr>
+  <tr><td class="ui">Compare</td><td>Ageing genes of two tissues side by side</td><td><a href="#c8-4">8.4</a></td></tr>
+  <tr><td rowspan="2">Evidence</td><td class="ui">Published findings</td><td>Re-checks of ageing-gene lists</td><td><a href="#c9-2">9.2</a></td></tr>
+  <tr><td class="ui">Living benchmarks</td><td>The 17 built-in data sets from living people</td><td><a href="#c9-1">9.1</a></td></tr>
+  <tr><td rowspan="2">Tools</td><td class="ui">Analyze</td><td>Analyse your own data</td><td><a href="#c5">5</a>–<a href="#c7">7</a></td></tr>
+  <tr><td class="ui">About &amp; export</td><td>Command-line examples, downloads, citation and licences</td><td><a href="#c9-3">9.3</a></td></tr>
+</table></div>
+<p>If the window is too narrow to fit the menu on one line, the menu moves to a second line below the search box.</p>
+<p>On the right of the menu bar you will find:</p>
+<ul>
+  <li>the <span class="ui">search box</span>, which jumps straight to a gene, tissue or paper;</li>
+  <li>the <span class="ui">language</span> menu, with ten languages;</li>
+  <li>the <span class="ui">dark / light</span> button.</li>
+</ul>
+<p>Almost every chart has an <span class="ui">Export image</span> button (PNG or SVG), and every table has <span class="ui">Export table</span> (TSV, which opens in Excel).</p>
+
+<h2 id="c4">4  Your first analysis in ten minutes</h2>
+<p>This chapter walks through the most common task, checking a post-mortem blood data set, using the files in <code>体验数据\01_死后组织_全血</code> (sample data, post-mortem blood).</p>
+<ol class="steps">
+  <li>Click <span class="ui">Analyze</span> in the menu bar. Three modes are shown at the top; <span class="ui">Post-mortem tissue</span> is selected.</li>
+  <li>Under <span class="ui">Expression table</span>, click <span class="ui">Choose file</span> and pick <code>counts_全血计数.tsv</code>.</li>
+  <li>Under <span class="ui">Sample table</span>, click <span class="ui">Choose file</span> and pick <code>samples_样本信息.tsv</code>. The page reports “6 columns found” and fills in <code>hardy</code> as the manner-of-death column and <code>rin</code> and <code>ischemic_time</code> as technical variables.</li>
+  <li>Under <span class="ui">Matching GTEx tissue</span>, choose <span class="ui">Whole Blood</span>, so that AgeCheck compares the results with its built-in blood data from living people.</li>
+  <li>Click <span class="ui">Start</span>. A row appears under <span class="ui">Analyses</span>. Its status changes from Queued to Running and, after about 20 seconds, to Done.</li>
+  <li>Click <span class="ui">Open report</span> in that row.</li>
+</ol>
+<p>The first line of the report is the conclusion: use the version adjusted for manner of death (H3), because four reliable blood data sets from living people agree better with it. The rest of the report answers three questions:</p>
+<ul>
+  <li><b>Question 1</b>: are manner of death and age entangled? In the sample data they clearly are; 79% of younger donors died on a ventilator.</li>
+  <li><b>Question 2</b>: how different are the two versions? Their similarity is only 0.34, and nearly a thousand genes change direction.</li>
+  <li><b>Question 3</b>: which version looks more like living people? Against the largest living blood study, agreement goes from −0.47 (opposite direction) to +0.43.</li>
+</ul>
+<p>That is the core of AgeCheck. Chapter 5 explains every option on the form and every number in the report.</p>
+
+<p class="part">Part 2  Analysis procedures</p>
+
+<h2 id="c5">5  Post-mortem tissue</h2>
+<p>This procedure checks a post-mortem data set. It tests whether manner of death is entangled with age, estimates each gene’s age effect in six ways, and, when living data are available, compares which way is closer to them. Without living data it still runs, and you get the audit and the comparison of the two versions.</p>
+
+<h4>Example</h4>
+<p>You downloaded blood data for 320 GTEx donors and want to find genes that rise or fall with age. You are not sure whether to put manner of death in the model. One run of this procedure shows how far apart the two choices are and which one living data support.</p>
+
+<h4>What it produces</h4>
+<ul>
+  <li><b>Check-up</b>: donors and median age by manner of death, the correlation between manner of death and age, the share of ventilator deaths among younger and older donors, and any warnings.</li>
+  <li><b>Per-gene age effects</b> (t values) under six models, plus FDR for the unadjusted (H1) and fully adjusted (H3) versions.</li>
+  <li><b>How the two versions differ</b>: similarity, number of significant genes, genes whose direction flips.</li>
+  <li><b>Comparison with living data</b> (if you chose a matching GTEx tissue or supplied your own benchmark): agreement of each model with each living data set, the gain over H1, and a 95% interval.</li>
+  <li><b>Recommendation</b>: use H3, use H1, or report both, with the reason.</li>
+  <li><b>Published-list check</b> (if you supplied a list): genes that flip, and which side living data take.</li>
+</ul>
+
+<h4>Data requirements</h4>
+<ul>
+  <li><b>Expression table</b>: gene names in the first column (for example <code>TP53</code>), one column per sample. Raw counts, TPM/FPKM or log-scale values are all accepted.</li>
+  <li><b>Sample table</b>: one row per sample, with columns <code>sample</code> and <code>age</code>. Values in <code>sample</code> must match the column names of the expression table.</li>
+  <li>A <b>manner-of-death</b> column is strongly recommended. Without it AgeCheck still runs, but it can only adjust for technical variables and cannot check the effect of manner of death.</li>
+  <li>About 100 samples or more is best. The single-group analyses H4 and H5 need at least 30 donors per group; with fewer, the report warns that they are unreliable.</li>
+</ul>
+<p>See <a href="#c11">chapter 11</a> for file formats and how to prepare common data sources.</p>
+
+<h4>Assumptions and cautions</h4>
+<ul>
+  <li>The age effect is fitted as a straight line (change per 10 years). Curves that rise and then fall are not modelled.</li>
+  <li>Age must not coincide exactly with another covariate, such as a batch that splits donors into young and old. If it does, the age effect cannot be estimated separately; AgeCheck stops and tells you so.</li>
+  <li>When manner of death and age are strongly correlated, adjusting also removes part of the true age signal. Fewer ageing genes after adjustment then does not mean only false signals were removed, and the report says so.</li>
+</ul>
+
+<h3>Steps</h3>
+<ol class="steps">
+  <li>Click <span class="ui">Analyze</span> and choose <span class="ui">Post-mortem tissue</span>.</li>
+  <li>Choose the <span class="ui">Expression table</span> and the <span class="ui">Sample table</span>. Once the sample table is loaded, the page lists its columns and guesses the manner-of-death column and technical variables. Check that the guesses are right.</li>
+  <li>Set the <span class="ui">Value type</span>.</li>
+  <li>Optionally set the categories for H4 and H5, choose a matching GTEx tissue, add a gene list or your own living benchmark, and change the bootstrap rounds.</li>
+  <li>Click <span class="ui">Start</span>.</li>
+  <li>When the row under <span class="ui">Analyses</span> says Done, click <span class="ui">Open report</span>.</li>
+</ol>
+<figure class="tall"><img src="images/en/a02_run_form.jpg" alt="Post-mortem tissue form"><figcaption>Figure 5-1  The post-mortem form filled in with the sample files.</figcaption></figure>
+
+<h3>Options</h3>
+<dl class="def">
+  <dt>Expression table (required)</dt><dd>Genes × samples. TSV, CSV or a .gz-compressed file; the separator is detected automatically. Repeated gene names are summed for raw counts and averaged otherwise.</dd>
+  <dt>Sample table (required)</dt><dd>One row per sample. <span class="ui">Download sample-table template</span> gives you an example layout.</dd>
+  <dt>Manner-of-death column</dt><dd>The column that records how donors died: a 0–4 Hardy scale or text categories such as “ventilator / fast / slow”. Choose <span class="ui">(none)</span> to leave manner of death out.</dd>
+  <dt>Technical variables</dt><dd>Numeric sample-quality columns such as RNA integrity (RIN) and ischemic time. Ticked variables go into the full adjustment, H3.</dd>
+  <dt>H4 uses only these categories</dt><dd>Repeats the analysis using only donors in the ticked categories, typically the ventilator group (Hardy 0).</dd>
+  <dt>H5 uses only these categories</dt><dd>The same, typically for fast deaths (Hardy 1 and 2).</dd>
+  <dt>Categorical / Numeric covariates</dt><dd>Other factors to adjust for in every model, such as sequencing batch or ancestry.</dd>
+  <dt>Name</dt><dd>A label for this analysis, shown in the list of analyses and in the report title.</dd>
+  <dt>Value type</dt><dd>
+    <ul>
+      <li><b>Raw counts</b>: converted to counts per million (CPM), lowly expressed genes removed, then log2.</li>
+      <li><b>TPM / FPKM</b>: log2(x+1).</li>
+      <li><b>Already log</b>: used as is.</li>
+    </ul>
+    A wrong choice distorts the results, for example choosing Raw counts for data that are already on a log scale.</dd>
+  <dt>Matching GTEx tissue</dt><dd>Lets AgeCheck use its built-in living data for that tissue as a reference. Only ten tissues have built-in living data (see <a href="#c9-1">9.1</a>). You can leave it empty; you just won’t get a verdict or recommendation.</dd>
+  <dt>Bootstrap rounds</dt><dd>How many times donors are resampled with replacement to build the 95% interval. The default is 200. Enter 0 to skip resampling; you then get point estimates only, and the verdict reads “Not available (nboot = 0)”. More rounds take longer; 200 rounds on a few hundred donors take a few minutes.</dd>
+  <dt>Published list (optional)</dt><dd>The list can come from the literature or from your own results. Two columns: gene and direction. Direction can be a signed number (logFC, coefficient, correlation) or a word such as up/down.</dd>
+  <dt>Own living benchmark (optional)</dt><dd>Two columns, <code>gene</code> and <code>z</code> (a signed age effect). The <code>my_benchmark_z.tsv</code> file from chapter 6 has this format.</dd>
+</dl>
+
+<h3>Reading the results</h3>
+<figure class="tall"><img src="images/en/a04_run_report.jpg" alt="Post-mortem report"><figcaption>Figure 5-2  The report (Chinese). The conclusion is at the top, followed by the three questions.</figcaption></figure>
+<p>The six models:</p>
+<div class="tablewrap"><table>
+  <tr><th>Code</th><th>Model includes</th><th>Notes</th></tr>
+  <tr><td>H1</td><td>Age, sex</td><td>Ignores manner of death; what many published studies do</td></tr>
+  <tr><td>H2</td><td>H1 + manner of death</td><td>Differs from H1 by one term, so any difference is due to manner of death</td></tr>
+  <tr><td>H3</td><td>H2 + technical variables</td><td>Full adjustment; usually the recommended version</td></tr>
+  <tr><td>H4</td><td>One group only</td><td>For example, ventilator deaths only</td></tr>
+  <tr><td>H5</td><td>Another group only</td><td>For example, fast deaths only</td></tr>
+  <tr><td>H6</td><td>H1 + 15 expression principal components</td><td>Imitates common latent-factor correction (PEER and similar)</td></tr>
+</table></div>
+<p>Verdict labels when comparing with living data:</p>
+<div class="tablewrap"><table>
+  <tr><th>Label</th><th>Meaning</th></tr>
+  <tr><td>Better</td><td>The 95% interval of the gain over H1 lies entirely above 0</td></tr>
+  <tr><td>Worse</td><td>The interval lies entirely below 0</td></tr>
+  <tr><td>No difference</td><td>The interval includes 0</td></tr>
+  <tr><td>Not available (nboot = 0)</td><td>No resampling, so no interval and no verdict</td></tr>
+  <tr><td>Not available</td><td>The data lack the columns this model needs</td></tr>
+</table></div>
+<h4>Checklist for interpreting the results</h4>
+<ul class="check">
+  <li>Is there a warning that manner of death and age are clearly entangled? If so, report both versions or use the adjusted one.</li>
+  <li>How many living data sets is the recommendation based on? Sets marked “low” reliability are shown but not used.</li>
+  <li>What is the similarity between the two versions? Below about 0.8, your conclusions depend on the choice of model and your paper should say so.</li>
+  <li>Is there a warning that removing principal components (H6) lowers agreement with living-donor data? If so, PEER-style latent-factor correction is not advisable for this tissue. No warning only means the living data do not consistently argue against it (in whole blood, for example, H6 is Better on 3 usable benchmarks and Worse on 1, so no warning is shown).</li>
+  <li>For flipped genes from the list, which side do living data take? With fewer than about 10 comparable genes the verdict is usually “uncertain”; do not over-read it.</li>
+</ul>
+
+<h2 id="c6">6  Living tissue</h2>
+<p>This procedure is for tissue or blood from living people, such as biopsies or blood samples. It estimates each gene’s change with age and compares the result with existing living studies. The output can serve as a new living benchmark for comparing the models applied to post-mortem data.</p>
+
+<h4>Example</h4>
+<p>You have microarray data from muscle biopsies of 140 people, downloaded from GEO. You want to know whether they agree with existing muscle-ageing studies, and, using them as the reference, whether adjusting GTEx skeletal muscle for manner of death helps.</p>
+
+<h4>What it produces</h4>
+<ul>
+  <li><b>Question 1</b>: do your results agree with the built-in living data for the same tissue (rank correlation)?</li>
+  <li><b>Question 2</b>: using your data as the reference, which of the six models applied to the matching GTEx tissue is closest? This needs the GTEx folders to be set (chapter 7, step 1).</li>
+  <li><b><code>my_benchmark_z.tsv</code></b>: per-gene age z values, ready to use as your own benchmark in chapter 5.</li>
+</ul>
+
+<h4>Data requirements</h4>
+<ul>
+  <li>As in chapter 5, but no manner-of-death column is needed.</li>
+  <li>Microarray data are usually already normalised and on a log scale; choose <span class="ui">Already log</span>.</li>
+  <li>If you have batch information, add it as a categorical covariate.</li>
+</ul>
+
+<h3>Steps</h3>
+<ol class="steps">
+  <li>Click <span class="ui">Analyze</span> and choose <span class="ui">Living tissue</span>.</li>
+  <li>Choose the expression table and the sample table. A column called <code>batch</code> is ticked as a categorical covariate automatically.</li>
+  <li>Set the value type and the matching GTEx tissue.</li>
+  <li>Click <span class="ui">Start</span>, and when it is done, <span class="ui">Open report</span>.</li>
+</ol>
+<figure><img src="images/en/a05_living_form.jpg" alt="Living tissue form"><figcaption>Figure 6-1  The living-tissue form with the sample muscle-biopsy files.</figcaption></figure>
+<figure><img src="images/en/a06_living_report.jpg" alt="Living tissue report"><figcaption>Figure 6-2  The living-tissue report. The sample data agree with the built-in muscle study at +0.44.</figcaption></figure>
+<h4>Checklist</h4>
+<ul class="check">
+  <li>Is the agreement in question 1 below 0.1? Then your data differ a lot from existing studies, perhaps in population, sampling site or platform. Be careful about using them as a reference.</li>
+  <li>If H3 is marked Better in question 2, your data suggest that this GTEx tissue should be adjusted for manner of death.</li>
+</ul>
+
+<h2 id="c7">7  Re-checking published lists</h2>
+<p>This procedure re-runs lists of ageing genes on GTEx. A list can be your own earlier result or one you plan to take from the literature as candidate genes. For the same donors it estimates each gene’s age effect without adjustment (H1) and with full adjustment (H3). It finds the genes that agree with the list before adjustment but reverse afterwards, then checks which side living data support. If the tissue has no living data, it reports the flips only and the verdict reads “no living benchmark”. You can re-check several lists in one go.</p>
+
+<h4>Example</h4>
+<p>You plan to pick a few of the 300 blood ageing genes reported in a paper for follow-up experiments. Before choosing, you want to know which of them reverse once manner of death is taken into account, so that you avoid unstable genes.</p>
+
+<h4>What it produces</h4>
+<ul>
+  <li>One row per list and tissue: genes in the list, genes found in GTEx, genes that flip and their share.</li>
+  <li>Comparison with living data: among flipped genes, the share where living data side with the adjusted direction, with a 95% interval and a verdict.</li>
+  <li>With more than 0 bootstrap rounds, a tissue-level comparison with living data and a recommended model as well.</li>
+</ul>
+
+<h4>Data requirements</h4>
+<ul>
+  <li>GTEx v10 count files and the two annotation files. Tissues that are not on your computer are downloaded from GTEx after you click <span class="ui">Start</span> (see “Downloading data from GTEx” in this chapter); if you already have the files, enter their folders at the bottom of the <span class="ui">Analyze</span> page (step 1 below).</li>
+  <li>One file per list: gene and direction, in the same format as the published list in chapter 5.</li>
+</ul>
+
+<h3>Steps</h3>
+<ol class="steps">
+  <li>(Only if you already have GTEx files; otherwise skip this step.) Expand <span class="ui">GTEx data</span> at the bottom of the <span class="ui">Analyze</span> page and, under <span class="ui">Already have GTEx files? Enter the folders</span>:
+    <ul>
+      <li>in <span class="ui">Counts folder</span>, enter the folder holding <code>gene_reads_v10_*.gct.gz</code>;</li>
+      <li>in <span class="ui">Metadata folder</span>, enter the folder holding the two <code>GTEx_Analysis_v10_Annotations_*.txt</code> files;</li>
+      <li>click <span class="ui">Save</span>. “Connected: N tissues” means it worked.</li>
+    </ul>
+    You can copy a folder’s full path from the address bar of File Explorer.</li>
+  <li>Choose <span class="ui">Re-check published lists</span>.</li>
+  <li>Fill in one row per list: a name (for example <code>Smith2020</code>), the GTEx tissue and the list file. Click <span class="ui">Add paper</span> for another row. Tissues marked <span class="ui">⤓ xx MB</span> are not on your computer yet; the form lists what will be downloaded and the total size.</li>
+  <li>Set the bootstrap rounds. 0 is fastest and re-checks the lists only; more than 0 adds a tissue-level comparison with living data.</li>
+  <li>Click <span class="ui">Start</span>. When it is done, open <span class="ui">Published findings</span> from the menu.</li>
+</ol>
+<figure class="tall"><img src="images/en/a07_batch_form.jpg" alt="Batch re-check form"><figcaption>Figure 7-1  Re-checking two lists. The GTEx data settings are at the bottom of the page.</figcaption></figure>
+<figure><img src="images/en/a08_papers.jpg" alt="Published findings"><figcaption>Figure 7-2  Published findings. Each point is the share of flipped genes where living data side with the adjusted direction; the line is the 95% interval, and the grey tick is the chance level: the share expected if the same number of equally weak genes had flipped at random, which is usually not 50%. The column “List agrees with living” gives the share of the whole list whose direction matches living data, followed by the value expected if the two were unrelated (usually close to 50%).</figcaption></figure>
+<h4>Checklist</h4>
+<ul class="check">
+  <li>What share of the list was found in GTEx? Below about 70%, the re-check covers only part of the list, so treat the result with caution.</li>
+  <li>Look first at “List agrees with living”: an interval entirely below the chance value means the list as a whole points the opposite way to living data; entirely above it means the list agrees with living data.</li>
+  <li>Then look at the flipped genes: a living-data interval entirely to the right of the grey tick means living data support the adjusted direction more often than chance.</li>
+  <li>An interval entirely to the left of the grey tick: living data side with the list, and the adjustment may go too far.</li>
+  <li>An interval that crosses the grey tick, or very few comparable genes: not different from chance; do not draw conclusions from it.</li>
+</ul>
+<div class="note"><b>Tip</b>Lists with the same file name are stored separately within one analysis, so they never overwrite each other.</div>
+
+<h3 id="gtex-download">Downloading data from GTEx</h3>
+<p>Batch re-checks and the raw-expression scatter on the gene page use the GTEx v10 raw files. AgeCheck ships only the precomputed results; the raw files (about 1 GB for all 54 tissues) are not included and are downloaded from GTEx’s public storage when needed, with no login. There are three ways in:</p>
+<ul>
+  <li><span class="ui">GTEx data</span> → <span class="ui">Download from GTEx</span> at the bottom of the <span class="ui">Analyze</span> page: tick tissues (each shows its size) and click <span class="ui">Download selected</span>;</li>
+  <li>on the gene page, <span class="ui">Load scatter</span> lists the files and sizes when the tissue is not on your computer; click <span class="ui">Download and plot</span>;</li>
+  <li>in a batch re-check, tissues that are not on your computer are downloaded first after you click <span class="ui">Start</span>; progress is written to the analysis log.</li>
+</ul>
+<p>How downloads work:</p>
+<ul>
+  <li>Download only; nothing is uploaded. The first download also fetches the two sample information files (about 37 MB), once.</li>
+  <li>Always GTEx v10, the same files used for the built-in results and the paper. Every file is checked against the MD5 published by GTEx and downloaded again if it does not match.</li>
+  <li>Where files go: into your GTEx folders if you have entered them and they hold the official GTEx v10 files; otherwise (no folders entered, or the simulated set from the sample data) into <code>gtex_v10\counts</code> and <code>gtex_v10\meta</code> inside the results folder, which then become your GTEx folders.</li>
+  <li>You can click <span class="ui">Cancel</span> at any time. The unfinished part is kept as a <code>.part</code> file and resumes next time.</li>
+  <li>If GTEx storage (storage.googleapis.com) cannot be reached, AgeCheck lists each file’s address and the folder it belongs in, so you can download it in a browser and put it there.</li>
+</ul>
+<div class="note"><b>Tip</b>To use a mirror, set the environment variable <code>AGECHECK_GTEX_URL</code> before starting; the mirror must use the same folder layout as GTEx. On the command line, use the <code>fetch-gtex</code> subcommand (appendix B).</div>
+
+<p class="part">Part 3  Built-in results</p>
+
+<h2 id="c8">8  Overview, Tissue, Gene, Compare</h2>
+<p>AgeCheck comes with results already computed for all 54 GTEx v10 tissues, so you can explore them without any data of your own.</p>
+
+<h3 id="c8-1">8.1  Overview</h3>
+<p>One row per tissue; click a row to open that tissue. The columns are:</p>
+<div class="tablewrap"><table>
+  <tr><th>Column</th><th>Meaning</th></tr>
+  <tr><td>n</td><td>Number of donors</td></tr>
+  <tr><td>ρ</td><td>Rank correlation between the Hardy scale and age. Higher means young donors are concentrated in the ventilator group</td></tr>
+  <tr><td>Ventilator deaths: younger / older</td><td>Share of ventilator deaths among donors below and above the median age</td></tr>
+  <tr><td>Similarity of versions</td><td>Rank correlation between per-gene results of H1 and H3; 1 means identical</td></tr>
+  <tr><td>Ageing genes H1 → H3</td><td>Genes with FDR &lt; 0.05, before → after adjustment</td></tr>
+  <tr><td>Genes with flipped direction</td><td>Opposite direction in the two versions and significant in at least one</td></tr>
+  <tr><td>Living benchmarks</td><td>Built-in living data sets for this tissue</td></tr>
+  <tr><td>Verdict</td><td>Correction helps, Over-correction, Report both, or No living benchmark</td></tr>
+</table></div>
+<p>Use <span class="ui">Sort</span> to order tissues by entanglement or by how much the versions differ, and tick <span class="ui">With living benchmark only</span> to show only tissues with living data.</p>
+
+<h3 id="c8-2">8.2  Tissue</h3>
+<figure class="tall"><img src="images/en/b02_tissue.jpg" alt="Tissue page"><figcaption>Figure 8-1  The Whole Blood page.</figcaption></figure>
+<p>From top to bottom:</p>
+<ul>
+  <li>the <b>verdict box</b>, with the conclusion and the numbers behind it for each living data set;</li>
+  <li><b>warnings</b>, such as entanglement, strong correlation, or “removing principal components lowers agreement with living-donor data”;</li>
+  <li><b>four key numbers</b>;</li>
+  <li><b>Manner of death by age group</b>: a stacked bar chart that shows at a glance whether young donors are concentrated in the ventilator group;</li>
+  <li><b>Which handling looks most like living tissue</b>: one block per living data set; each point is the gain over H1 with its 95% interval, and points to the right of 0 are closer to living tissue;</li>
+  <li><b>Before vs. after correction</b>: one dot per gene, H1 t on the horizontal axis and H3 t on the vertical axis, with flipped genes highlighted;</li>
+  <li><b>Gene table</b>: sortable, filterable to flipped genes, and exportable.</li>
+</ul>
+
+<h3 id="c8-3">8.3  Gene</h3>
+<p>Type a gene name, for example <code>EDA2R</code>, in the search box or the field on the page.</p>
+<figure class="tall"><img src="images/en/b03_gene.jpg" alt="Gene page"><figcaption>Figure 8-2  EDA2R across 50 tissues. Grey points are unadjusted, coloured points adjusted; triangles on the right show the direction in living data.</figcaption></figure>
+<p>Lower on the page you can pick a tissue and click <span class="ui">Load scatter</span> to see each donor’s raw expression against age, coloured by manner of death. If the tissue’s GTEx file is not on your computer yet, AgeCheck first lists the files and their sizes (1–40 MB per tissue, plus about 37 MB of sample information the first time); the download starts only when you click <span class="ui">Download and plot</span>, and the plot appears when it finishes (see chapter 7, “Downloading data from GTEx”). Solid lines show the trend within each manner of death and the dashed line the trend for everyone pooled. If expression falls within every group but not when they are pooled, the pooled result is an artefact of manner of death.</p>
+
+<h3 id="c8-4">8.4  Compare</h3>
+<p>Pick two tissues and a model to see whether their ageing genes look alike. Blue points are genes with |t| &gt; 3 in both tissues. The line above the chart gives the number of shared genes, the correlation, and the share of those blue genes that change in the same direction.</p>
+<figure><img src="images/en/b04_compare.jpg" alt="Compare page"><figcaption>Figure 8-3  Whole Blood × Skeletal Muscle (H3).</figcaption></figure>
+
+<h2 id="c9">9  Living benchmarks, Published findings, About &amp; export</h2>
+<h3 id="c9-1">9.1  Living benchmarks</h3>
+<p>The 17 built-in data sets from living people cover ten GTEx tissues: whole blood, skeletal muscle, subcutaneous fat, two skin sites, lung, breast, transverse colon, sigmoid colon and ileum. Each is rated high, medium or low reliability, depending on whether data sets for the same tissue agree with one another. Low-reliability sets are shown but never used for verdicts.</p>
+<figure class="tall"><img src="images/en/b05_bench.jpg" alt="Living benchmarks"><figcaption>Figure 9-1  The Living benchmarks page. The heat map shows agreement between data sets for the same tissue.</figcaption></figure>
+
+<h3 id="c9-2">9.2  Published findings</h3>
+<p>Shows the results of every list re-checked so far, including the batch run from chapter 7 (Figure 7-2). <span class="ui">Import batch results (batch_summary.tsv)</span> loads a file produced elsewhere, for example on the command line. Lists that are not the authors’ own published lists, such as candidate or independently rebuilt lists, are marked as such.</p>
+
+<h3 id="c9-3">9.3  About &amp; export</h3>
+<figure class="tall"><img src="images/en/b06_about.jpg" alt="About and export"><figcaption>Figure 9-2  The About &amp; export page.</figcaption></figure>
+<ul>
+  <li>Command-line examples (see <a href="#ax-b">Appendix B</a>).</li>
+  <li><span class="ui">Download tissue summary</span>: all the data behind the Overview page.</li>
+  <li>The list of built-in living benchmarks.</li>
+  <li>Citation and licences for each living data set (see <a href="#ax-e">Appendix E</a>).</li>
+</ul>
+
+<p class="part">Part 4  Results and data</p>
+
+<h2 id="c10">10  Output files</h2>
+<p>Each analysis writes its results to <code>AgeCheck_workspace\jobs\&lt;analysis id&gt;\out\</code>. In the list of analyses, <span class="ui">Open folder</span> opens it, <span class="ui">Log</span> shows what happened during the run, and <span class="ui">Delete</span> removes the analysis and its results.</p>
+<figure class="tall"><img src="images/en/a03_jobs.jpg" alt="Analyses list"><figcaption>Figure 10-1  The list of analyses.</figcaption></figure>
+<div class="tablewrap"><table>
+  <tr><th>File</th><th>From</th><th>Contents</th></tr>
+  <tr><td><code>report.html</code></td><td>Ch. 5, 6</td><td>The report opened by <span class="ui">Open report</span></td></tr>
+  <tr><td><code>genes_age_t.tsv</code></td><td>Ch. 5</td><td>One row per gene: <code>H1</code>–<code>H6</code> are age t values; <code>q_H1</code>, <code>q_H3</code> are FDRs; <code>flipped_by_H3</code> is true when the two versions disagree in direction and at least one has FDR &lt; 0.05</td></tr>
+  <tr><td><code>concordance.tsv</code></td><td>Ch. 5</td><td>One row per benchmark and model: <code>M1</code> agreement, <code>agree</code> agreement probability, <code>dM1</code> gain over H1, <code>lo95</code>/<code>hi95</code> interval, <code>label</code> verdict</td></tr>
+  <tr><td><code>recheck_flipped.tsv</code></td><td>Ch. 5</td><td>Flipped genes from the list you supplied</td></tr>
+  <tr><td><code>my_benchmark_z.tsv</code></td><td>Ch. 6</td><td>Per-gene age z of your data (<code>gene</code>, <code>z</code>)</td></tr>
+  <tr><td><code>consistency.tsv</code></td><td>Ch. 6</td><td>Agreement between your data and the built-in benchmarks</td></tr>
+  <tr><td><code>batch_summary.tsv</code></td><td>Ch. 7</td><td>One row per list and tissue. Main columns: <code>n_list</code>, <code>n_matched</code>, <code>n_flipped</code>/<code>frac_flipped</code>, <code>p_bench_sides_H3</code> with <code>lo95</code>/<code>hi95</code>, <code>verdict</code>, <code>tissue_recommendation</code></td></tr>
+  <tr><td><code>flipped__paper__tissue.tsv</code></td><td>Ch. 7</td><td>Flipped genes for that list</td></tr>
+  <tr><td><code>concordance__tissue.tsv</code></td><td>Ch. 7</td><td>Tissue-level comparison with living data (bootstrap rounds &gt; 0)</td></tr>
+</table></div>
+<p class="muted">To open a TSV file in Excel, choose “tab-delimited”.</p>
+
+<h2 id="c11">11  Preparing your own data</h2>
+<h3>Expression table</h3>
+<ul>
+  <li>The first column must hold <b>gene symbols</b> (HGNC, such as <code>TP53</code>), not probe IDs or Ensembl IDs. Other identifiers cannot be matched to living data or gene lists.</li>
+  <li>Then one column per sample, with the sample name in the first row.</li>
+  <li>Remove rows with missing values.</li>
+</ul>
+<h3>Sample table</h3>
+<div class="tablewrap"><table>
+  <tr><th>Column</th><th>Needed?</th><th>How to fill it</th></tr>
+  <tr><td><code>sample</code></td><td>Required</td><td>Exactly the expression-table column names (case-sensitive)</td></tr>
+  <tr><td><code>age</code></td><td>Required</td><td>Age as a number. If you only have age bands, use the midpoint, e.g. 65 for 60–69</td></tr>
+  <tr><td><code>sex</code></td><td>Recommended</td><td>F/M, female/male, 2/1 and 女/男 are all understood</td></tr>
+  <tr><td>Manner of death</td><td>Recommended</td><td>Any column name, chosen on the form; 0–4 or text categories</td></tr>
+  <tr><td>Technical variables</td><td>Optional</td><td>RIN, ischemic time and similar numbers</td></tr>
+  <tr><td>Other covariates</td><td>Optional</td><td>Batch (text), BMI (number) and so on</td></tr>
+</table></div>
+<h3>Common data sources</h3>
+<dl class="def">
+  <dt>GTEx</dt><dd>
+    <ul>
+      <li>For re-checking published lists (chapter 7), use the official downloads as they are.</li>
+      <li>To analyse a subset of GTEx with chapter 5, drop the first two lines of the count file and use the <code>Description</code> column as the first column. Build the sample table from <code>AGE</code>, <code>SEX</code>, <code>DTHHRDY</code>, <code>SMRIN</code> and <code>SMTSISCH</code> in the two annotation files.</li>
+    </ul></dd>
+  <dt>GEO microarray data</dt><dd>Rows in a series matrix are probe IDs; map them to gene symbols with the platform annotation (GPL). AgeCheck averages multiple probes for the same gene. Age and sex are in the <code>!Sample_characteristics</code> lines. Choose “Already log”.</dd>
+  <dt>RNA-seq</dt><dd>Use raw counts if you have them; otherwise choose “TPM / FPKM”.</dd>
+  <dt>Supplementary tables</dt><dd>Keep the gene and direction columns first and save as CSV.</dd>
+</dl>
+
+<h2 id="c12">12  How the numbers are computed</h2>
+<p>This chapter is for readers who want the details.</p>
+<h3>Preprocessing</h3>
+<ul>
+  <li>Raw counts: CPM per sample; keep genes with CPM ≥ 1 in at least 20% of samples; log2(CPM + 1).</li>
+  <li>TPM / FPKM and log data: drop the 25% of genes with the lowest mean expression.</li>
+  <li>Each gene is then standardised (mean 0, SD 1), so age effects are in SD per 10 years.</li>
+</ul>
+<h3>Per-gene regression</h3>
+<p>Each gene is fitted by ordinary least squares: expression = intercept + b × (age / 10) + covariates. The six models differ only in their covariates (see the table in chapter 5). Manner of death enters as categories, one indicator per level, rather than as a 0–4 number. The age t value is b divided by its standard error. Residual degrees of freedom are the number of samples minus the number of model parameters, and FDR uses the Benjamini–Hochberg method. If age can be written exactly as a combination of other covariates, AgeCheck refuses to estimate it.</p>
+<h3>Comparison with living data</h3>
+<ul>
+  <li><b>Agreement (M1)</b>: Spearman rank correlation between the post-mortem age t and the living-data age z across genes, with at least 50 shared genes.</li>
+  <li><b>95% interval</b>: donors are resampled with replacement; models are refitted and M1 and the gain recomputed; the 2.5% and 97.5% quantiles form the interval.</li>
+  <li><b>Agreement probability</b>: derived from M1, the approximate chance that, for two random genes, both data sets agree on which one rises more with age.</li>
+</ul>
+<h3>Check-up warnings</h3>
+<p>AgeCheck warns that manner of death and age are clearly entangled if any of these holds:</p>
+<ul>
+  <li>the correlation ρ between the Hardy scale and age is above 0.2;</li>
+  <li>ventilator deaths differ by more than 15 percentage points between younger and older donors;</li>
+  <li>age differs significantly between manner-of-death groups (Kruskal–Wallis p &lt; 0.01) and their median ages span at least 10 years.</li>
+</ul>
+<p>With ρ above 0.35 it also warns that adjusting removes part of the true age signal. If the H4 or H5 group has fewer than 30 donors, it warns that that model is unreliable.</p>
+<h3>Recommendation rules</h3>
+<p>Only high- and medium-reliability living data are used:</p>
+<ul>
+  <li>H3 has at least one Better and no Worse: recommend H3.</li>
+  <li>Only Worse: recommend H1 and warn of possible over-correction.</li>
+  <li>Both, all No difference, or no usable living data: report both versions.</li>
+</ul>
+<p>The H6 (principal-component removal) warning also rests on the usable living-donor data only. It is shown when no usable data set rates H6 Better and at least one rates it Worse, or at least one has the 95% interval of the H6 gain over H1 lying wholly below that of H3; the message then says that removing principal components lowers agreement with living-donor data in this tissue. When H6 is Better on some data sets and Worse on others (as in whole blood), no warning is shown.</p>
+<h3>Published-list re-check</h3>
+<ul>
+  <li><b>Flipped</b>: the H1 direction matches the list, but the H3 direction does not.</li>
+  <li><b>Which side living data take</b>: among flipped genes with living data, the share where the living direction matches H3, with a Wilson interval.</li>
+  <li><b>List agrees with living</b>: among listed genes with living data, the share whose listed direction matches the living direction (Wilson interval); the chance value is the share of up-regulated genes in the list times that in the living data, plus the same product for down-regulated genes.</li>
+  <li><b>Chance level</b>: a gene can only be called flipped if it matched the list without adjustment, and among such genes living data often already point the other way, so the chance level is usually not 50%. AgeCheck splits the genes that match the list without adjustment and have living data into ten groups by unadjusted |t|, computes in each group the share whose living direction is opposite to the list, and averages these shares over the |t| values of the flipped genes.</li>
+  <li><b>Verdict</b>: a lower bound above the chance level means living data side with the adjusted direction (above chance); an upper bound below it means they side with the published direction; otherwise not different from chance.</li>
+</ul>
+
+<p class="part">Appendices</p>
+
+<h2 id="ax-a">Appendix A  Sample files</h2>
+<p>Everything in the <code>体验数据</code> (sample data) folder is simulated. It is not real data from any study or from GTEx. The simulation follows our research findings: young donors mostly died on a ventilator, and their blood looks “older”. The sample files therefore show the effect very clearly; in real data it is usually weaker.</p>
+<div class="tablewrap"><table>
+  <tr><th>File</th><th>Format</th><th>Used in</th></tr>
+  <tr><td><code>01_死后组织_全血\counts_全血计数.tsv</code></td><td>Raw counts, 320 samples × 4,000 genes</td><td>Ch. 4, 5</td></tr>
+  <tr><td><code>01_死后组织_全血\samples_样本信息.tsv</code></td><td>sample, age, sex, hardy, rin, ischemic_time</td><td>Ch. 4, 5</td></tr>
+  <tr><td><code>02_活人数据_肌肉活检\expression_log2_肌肉表达.csv</code></td><td>log2 expression, 140 people, GSM sample names</td><td>Ch. 6</td></tr>
+  <tr><td><code>02_活人数据_肌肉活检\samples_样本信息.csv</code></td><td>sample, age, sex, batch</td><td>Ch. 6</td></tr>
+  <tr><td><code>03_已发表名单\论文A_补充表S3_血液衰老基因.csv</code></td><td>gene, logFC, adj.P.Val</td><td>Ch. 5 (published list)</td></tr>
+  <tr><td><code>03_已发表名单\论文A_简版名单_up_down.tsv</code></td><td>gene, direction (up/down)</td><td>Ch. 5</td></tr>
+  <tr><td><code>04_批量复查\mini_GTEx\</code></td><td>Reduced GTEx v10 folder in the official format (whole blood, skeletal muscle)</td><td>Ch. 7 (GTEx folders)</td></tr>
+  <tr><td><code>04_批量复查\名单\</code></td><td>Lists from two “papers”</td><td>Ch. 7</td></tr>
+  <tr><td><code>04_批量复查\papers_文章列表.tsv</code></td><td>List table for batch re-checks on the command line</td><td>Appendix B</td></tr>
+</table></div>
+
+<h2 id="ax-b">Appendix B  Command line</h2>
+<p>The source version needs Python 3.9 or later with numpy, pandas and scipy. Run these from the source folder; each line is one complete command:</p>
+<pre>python -I agecheck_cli.py run --counts counts.tsv --samples samples.tsv --tissue-label NAME --death-col hardy --tech-cols rin ischemic_time --gtex-tissue "Whole Blood" --out RESULTS
+python -I agecheck_cli.py living --expr expression.csv --samples samples.csv --expr-type log --label NAME --out RESULTS
+python -I agecheck_cli.py fetch-gtex --out GTEX_DIR --tissue "Whole Blood" "Muscle - Skeletal"
+python -I agecheck_cli.py batch --papers papers.tsv --counts-dir GTEX_DIR\counts --meta-dir GTEX_DIR\meta --out RESULTS
+python -I agecheck_cli.py view</pre>
+<p>Every option on the forms has a command-line equivalent, and the results are identical. <code>python -I agecheck_cli.py run -h</code> lists all options. For batch re-checks, <code>papers.tsv</code> needs the columns <code>paper_id</code>, <code>gtex_tissue</code> and <code>list_file</code>, and optionally <code>list_source</code> (<code>published</code>, <code>candidate</code> or <code>reconstructed</code>). <code>fetch-gtex</code> downloads GTEx v10 files from GTEx (MD5-checked, resumable); <code>--list</code> shows the tissues and sizes, <code>--all</code> downloads all 54 tissues.</p>
+<p>On Linux and macOS, <code>./start_viewer.sh</code> opens the interface in your web browser.</p>
+
+<h2 id="ax-c">Appendix C  Troubleshooting</h2>
+<div class="tablewrap"><table>
+  <tr><th>Problem</th><th>Cause and fix</th></tr>
+  <tr><td>“Sample table needs columns sample and age”</td><td>The column names must be exactly <code>sample</code> and <code>age</code>, in lower case</td></tr>
+  <tr><td>The analysis fails and the log says 年龄效应无法与协变量分开估计 (“the age effect cannot be estimated separately from the covariates”)</td><td>A covariate coincides with age; remove it and run again</td></tr>
+  <tr><td>Analysis fails and the log says samples do not match</td><td><code>sample</code> values and expression-table column names differ (case, spaces, suffixes)</td></tr>
+  <tr><td>My tissue is missing from “Matching GTEx tissue”</td><td>Only ten tissues have built-in living data; you can leave it empty</td></tr>
+  <tr><td>In a batch re-check, the status column says 组织不可用 (“tissue not available”)</td><td>The counts folder has no file for that tissue, or the annotation files are wrong</td></tr>
+  <tr><td>A GTEx download fails</td><td>GTEx storage (storage.googleapis.com) cannot be reached from your network. AgeCheck lists each file’s address and target folder: download the files in a browser, put them there and try again. Or switch networks; unfinished downloads resume</td></tr>
+  <tr><td>An analysis stays Queued</td><td>Another analysis is still running; analyses run one at a time</td></tr>
+  <tr><td>It is slow</td><td>More bootstrap rounds take longer. Try 0 or 50 first, then 200 for the final run</td></tr>
+  <tr><td>The program does not open, or closes at once</td><td>Look at <code>AgeCheck_workspace\agecheck.log</code>. If it mentions WebView2, install the Microsoft Edge WebView2 Runtime from Microsoft’s website</td></tr>
+  <tr><td>Where do exported images and tables go?</td><td>Where you choose if a save dialog appears; otherwise your Windows Downloads folder</td></tr>
+</table></div>
+
+<h2 id="ax-d">Appendix D  Glossary</h2>
+<dl class="def">
+  <dt>Manner of death (Hardy scale)</dt><dd>GTEx’s record of how a donor died: 0 ventilator, 1 violent or accidental fast death, 2 natural fast death, 3 intermediate, 4 slow death.</dd>
+  <dt>Confounding</dt><dd>A factor linked to both age and gene expression, so that its effect is mistaken for an effect of age.</dd>
+  <dt>Adjusting</dt><dd>Adding a factor to the model so that its effect is removed.</dd>
+  <dt>Living benchmark</dt><dd>Ageing results from living people, used as a reference for comparing approaches to post-mortem data.</dd>
+  <dt>t value</dt><dd>The age effect divided by its standard error. The sign gives the direction; a larger absolute value means a clearer effect.</dd>
+  <dt>FDR</dt><dd>False discovery rate, used to control false positives when thousands of genes are tested at once. FDR &lt; 0.05 counts as significant.</dd>
+  <dt>Agreement (M1)</dt><dd>Rank correlation between two sets of per-gene results, from −1 to +1; negative means opposite directions.</dd>
+  <dt>Bootstrap</dt><dd>Repeatedly resampling the data with replacement and recomputing a statistic, to obtain an interval.</dd>
+  <dt>Flipped gene</dt><dd>A gene whose direction matches the reference before adjustment and reverses after it.</dd>
+</dl>
+
+<h2 id="ax-e">Appendix E  Citation and licences</h2>
+<p>AgeCheck’s methods come from the project “How the manner of death distorts ageing signals in human tissues”. GTEx data are from the GTEx Consortium (v10, dbGaP phs000424). The 17 built-in living benchmarks contain only per-gene summary statistics and no personal data. They come from CC BY-licensed papers, GEO and EMBL-EBI, all of which allow redistribution with attribution. Please cite the original studies listed in <code>ATTRIBUTION.md</code> in the program folder.</p>
+</main>
+</div>
+</body>
+</html>

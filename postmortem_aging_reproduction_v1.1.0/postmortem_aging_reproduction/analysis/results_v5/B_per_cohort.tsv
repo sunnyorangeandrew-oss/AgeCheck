@@ -1,0 +1,29 @@
+cohort	n	expo	n_genes	covariates
+GSE117525	126	age10	14643	female
+GSE48278	57	age10	16316	female+ethnicity_Asian+ethnicity_Caucasian
+GSE83352	42	age10	11954	female+ethnicity_White
+GSE47874	52	age10	16316	female
+GSE71614	27	age10	21603	female
+GSE72462	18	age10	23177	female
+GSE40645	29	age10	14706	female
+GSE59880	30	age10	16316	
+GSE136344	23	age10	11466	
+GSE303107	58	age10	28623	batch_2
+GSE144304	56	age10	24998	female
+GSE167186	48	age10	21027	
+GSE9676	60	old	9825	female
+GSE159217	38	old	27220	
+GSE175495	24	old	32784	
+GSE97084	51	old	35404	female+batch_file2
+GSE113165	28	old	26664	female
+GSE157585	86	old	34612	female+batch_2
+GSE9103	40	old	13437	female+trained
+GSE87105	11	old	15568	
+GSE95675	251	age10	25937	female
+GSE47881	45	age10	16316	female
+GSE28422	27	old	16316	female
+GSE8479	51	old	12556	female
+GSE164471	53	age10	41829	female
+GSE18732	60	age10	8853	female
+GSE25462	40	age10	16316	female
+GSE202295	17	age10	23663	

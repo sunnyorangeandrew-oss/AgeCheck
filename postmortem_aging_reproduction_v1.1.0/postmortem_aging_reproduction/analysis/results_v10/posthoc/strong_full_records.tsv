@@ -1,0 +1,10 @@
+tissue	benchmark	n	support	expected
+Whole Blood	peters_blood	24	24	15.611164603951776
+Whole Blood	blood_GSE53195	9	9	6.0836762688614545
+Whole Blood	blood_GSE58137	23	20	12.252288850303856
+Whole Blood	mono_GSE56045	23	15	10.162458637541786
+Muscle - Skeletal	muscle_meta28	141	135	81.61151614296871
+Colon - Transverse	colon_GSE193677	5	4	2.9186265286923803
+Colon - Transverse	colon_GSE161023	2	0	1.2333685322069694
+Colon - Sigmoid	colon_GSE193677	2	0	1.0105456668717174
+Colon - Sigmoid	colon_GSE161023	2	1	1.098370275834249

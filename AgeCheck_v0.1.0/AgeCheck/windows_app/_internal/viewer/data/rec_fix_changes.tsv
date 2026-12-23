@@ -1,0 +1,55 @@
+tissue	n_bench	choice_old	choice_new	why_same	reasons_same	warn_old	warn_new
+adipose_subcutaneous	3	both	both	True	True	以下基准可靠程度低，只作展示、不参与判定：adipose_GSE95674、metsim_adipose、twinsuk_adipose。	以下基准可靠程度低，只作展示、不参与判定：adipose_GSE95674、metsim_adipose、twinsuk_adipose。
+adipose_visceral_omentum	0	both	both	True	True		
+adrenal_gland	0	both	both	True	False		
+artery_aorta	0	both	both	True	True		
+artery_coronary	0	both	both	True	True		
+artery_tibial	0	both	both	True	True		
+bladder	0	both	both	True	False		
+brain_amygdala	0	both	both	True	False		
+brain_anterior_cingulate_cortex_ba24	0	both	both	True	False		
+brain_caudate_basal_ganglia	0	both	both	True	True		
+brain_cerebellar_hemisphere	0	both	both	True	False		
+brain_cerebellum	0	both	both	True	True		
+brain_cortex	0	both	both	True	True		
+brain_frontal_cortex_ba9	0	both	both	True	False		
+brain_hippocampus	0	both	both	True	True		
+brain_hypothalamus	0	both	both	True	False		
+brain_nucleus_accumbens_basal_ganglia	0	both	both	True	True		
+brain_putamen_basal_ganglia	0	both	both	True	True		
+brain_spinal_cord_cervical_c_1	0	both	both	True	True		
+brain_substantia_nigra	0	both	both	True	True		
+breast_mammary_tissue	2	H3	H3	True	True		
+cells_cultured_fibroblasts	0	both	both	True	True		
+cells_ebv_transformed_lymphocytes	0	both	both	True	True		
+cervix_ectocervix	0	both	both	True	True		
+cervix_endocervix	0	both	both	True	True		
+colon_sigmoid	2	H3	H3	True	True		
+colon_transverse	2	H3	H3	True	True		
+esophagus_gastroesophageal_junction	0	both	both	True	True		
+esophagus_mucosa	0	both	both	True	True		
+esophagus_muscularis	0	both	both	True	True		
+fallopian_tube	0	both	both	True	True		
+heart_atrial_appendage	0	both	both	True	True		
+heart_left_ventricle	0	both	both	True	True		
+kidney_cortex	0	both	both	True	True		
+kidney_medulla	0	both	both	True	False		
+liver	0	both	both	True	True		
+lung	1	both	both	True	True	隐变量校正（PEER / 主成分）在本组织会抹掉真实年龄信号，不要使用。	去主成分（H6，模拟 PEER 一类隐变量校正）在本组织降低了与活人数据的一致性：1 份可用活人基准判“变差”，没有基准判“改善”。不建议在本组织用隐变量校正。
+minor_salivary_gland	0	both	both	True	False		
+muscle_skeletal	1	H3	H3	True	True	隐变量校正（PEER / 主成分）在本组织会抹掉真实年龄信号，不要使用。	去主成分（H6，模拟 PEER 一类隐变量校正）在本组织降低了与活人数据的一致性：1 份可用活人基准判“变差”，没有基准判“改善”。不建议在本组织用隐变量校正。
+nerve_tibial	0	both	both	True	False		
+ovary	0	both	both	True	False		
+pancreas	0	both	both	True	True		
+pituitary	0	both	both	True	True		
+prostate	0	both	both	True	True		
+skin_not_sun_exposed_suprapubic	2	both	both	True	True	以下基准可靠程度低，只作展示、不参与判定：skin_EMTAB8995、twinsuk_skin。	以下基准可靠程度低，只作展示、不参与判定：skin_EMTAB8995、twinsuk_skin。
+skin_sun_exposed_lower_leg	2	both	both	True	True	以下基准可靠程度低，只作展示、不参与判定：skin_EMTAB8995、twinsuk_skin。	以下基准可靠程度低，只作展示、不参与判定：skin_EMTAB8995、twinsuk_skin。
+small_intestine_terminal_ileum	1	both	both	True	True	隐变量校正（PEER / 主成分）在本组织会抹掉真实年龄信号，不要使用。	去主成分（H6，模拟 PEER 一类隐变量校正）在本组织降低了与活人数据的一致性：1 份可用活人基准判“变差”，没有基准判“改善”。不建议在本组织用隐变量校正。
+spleen	0	both	both	True	True		
+stomach	0	both	both	True	True		
+testis	0	both	both	True	True		
+thyroid	0	both	both	True	True		
+uterus	0	both	both	True	False		
+vagina	0	both	both	True	False		
+whole_blood	5	H3	H3	True	True	隐变量校正（PEER / 主成分）在本组织会抹掉真实年龄信号，不要使用。 | 以下基准可靠程度低，只作展示、不参与判定：pbmc_GSE65907。	以下基准可靠程度低，只作展示、不参与判定：pbmc_GSE65907。
